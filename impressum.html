@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>impressum</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  body { padding: 28px 32px 48px; }
+  .titel { font-size: clamp(48px, 10vw, 110px); line-height: 0.9; letter-spacing: -0.02em; margin-bottom: 18px; }
+  .binaer { font-size: 15px; line-height: 1.6; max-width: 640px; margin-bottom: 22px; }
+  .kopf { font-size: 18px; line-height: 1.3; margin: 0 0 4px; }
+  .text { font-size: 16px; line-height: 1.6; max-width: 560px; margin-bottom: 22px; }
+  .zu { font-size: 14px; }
+</style>
+</head>
+<body>
+
+<!--
+  Unterseite "impressum". Alle Angaben unten sind Platzhalter:
+  Namen, Adresse, E-Mail und Schule durch die echten Angaben ersetzen.
+-->
+
+<div class="titel f-hika">IMPRINT</div>
+
+<div class="binaer f-jb-xb">
+  <span class="bin mix" data-text="imprint" data-repeat="3"></span>
+</div>
+
+<div class="kopf f-array">Responsible</div>
+<div class="text f-jb-l">
+  First name Last name<br>
+  Street no., postcode city<br>
+  name@example.com
+</div>
+
+<div class="kopf f-array">Context</div>
+<div class="text f-jb-l">
+  School project, school / class, 2026.<br>
+  Non-commercial.
+</div>
+
+<div class="kopf f-array">External links</div>
+<div class="text f-jb-l">
+  The links lead to third-party websites. Their respective operators are responsible for their content.
+</div>
+
+<div class="kopf f-array">Fonts</div>
+<div class="text f-jb-l">
+  <span class="f-hika">Hikarumono</span>, <span class="f-array">Array</span>, <span class="f-jb-xb">JetBrains Mono</span>, <span class="f-phos">Phosphene</span>.<br>
+  Licences belong to the respective foundries.
+</div>
+
+<a class="zu f-jb-i" href="#" onclick="window.close(); return false;">close</a>
+
+<script>
+  const zuBytes = s =>
+    [...s].map(c => c.charCodeAt(0).toString(2).padStart(8, '0'));
+
+  const SCHRIFTEN = ['f-hika', 'f-hika-o', 'f-jb-m', 'f-jb-xb',
+                     'f-array', 'f-jb-t', 'f-jb-i', 'f-jb-b', 'f-jb-xbi'];
+
+  document.querySelectorAll('.bin').forEach(el => {
+    const klar = el.dataset.text;
+    const n = parseInt(el.dataset.repeat || '1', 10);
+    const bytes = Array.from({ length: n }, () => zuBytes(klar)).flat();
+    el.setAttribute('aria-label', klar);
+
+    if (el.classList.contains('mix')) {
+      bytes.forEach((b, i) => {
+        const s = document.createElement('span');
+        s.className = SCHRIFTEN[Math.floor(Math.random() * SCHRIFTEN.length)];
+        s.textContent = b;
+        el.append(s, i < bytes.length - 1 ? ' ' : '');
+      });
+    } else {
+      el.textContent = bytes.join(' ');
+    }
+  });
+</script>
+
+<script src="hintergrund.js"></script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>info</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  body { padding: 28px 32px 48px; }
+  .titel { font-size: clamp(64px, 14vw, 150px); line-height: 0.9; letter-spacing: -0.02em; margin-bottom: 18px; }
+  .binaer { font-size: 15px; line-height: 1.6; max-width: 640px; margin-bottom: 22px; }
+  .kopf { font-size: 22px; line-height: 1.3; margin: 0 0 6px; }
+  .text { font-size: 17px; line-height: 1.6; max-width: 560px; margin-bottom: 26px; }
+  .code { font-size: 13px; line-height: 1.5; color: #999; margin-bottom: 28px; }
+  .zu { font-size: 14px; }
+</style>
+</head>
+<body>
+
+<!--
+  Unterseite "info" (um was es geht). Der Text ist ein Entwurf,
+  einfach überschreiben.
+-->
+
+<div class="titel f-hika">INFO</div>
+
+<div class="binaer f-jb-xb">
+  <span class="bin mix" data-text="info" data-repeat="8"></span>
+</div>
+
+<div class="kopf f-array">A counter-archive of Net Art</div>
+<div class="text f-jb-l">
+  This site collects works of Net Art, but it does not organise them.
+  The links are binary code, the layout is untidy, and much of it you have to decode yourself.
+</div>
+
+<div class="kopf f-array">Why a counter-archive?</div>
+<div class="text f-jb-l">
+  Archives sort, judge and exclude. Net Art is fleeting:
+  pages disappear, links die, formats age.
+  This archive makes these breaks visible instead of hiding them.
+</div>
+
+<div class="kopf f-array">How to use it</div>
+<div class="text f-jb-l">
+  Move the mouse over the binary blocks. The plain text appears next to the cursor.
+  A click opens the work in its own window.
+</div>
+
+<div class="code f-jb-t pre">&lt;!-- reading the source is allowed --&gt;</div>
+
+<a class="zu f-jb-i" href="#" onclick="window.close(); return false;">close</a>
+
+<script>
+  const zuBytes = s =>
+    [...s].map(c => c.charCodeAt(0).toString(2).padStart(8, '0'));
+
+  const SCHRIFTEN = ['f-hika', 'f-hika-o', 'f-jb-m', 'f-jb-xb',
+                     'f-array', 'f-jb-t', 'f-jb-i', 'f-jb-b', 'f-jb-xbi'];
+
+  document.querySelectorAll('.bin').forEach(el => {
+    const klar = el.dataset.text;
+    const n = parseInt(el.dataset.repeat || '1', 10);
+    const bytes = Array.from({ length: n }, () => zuBytes(klar)).flat();
+    el.setAttribute('aria-label', klar);
+
+    if (el.classList.contains('mix')) {
+      bytes.forEach((b, i) => {
+        const s = document.createElement('span');
+        s.className = SCHRIFTEN[Math.floor(Math.random() * SCHRIFTEN.length)];
+        s.textContent = b;
+        el.append(s, i < bytes.length - 1 ? ' ' : '');
+      });
+    } else {
+      el.textContent = bytes.join(' ');
+    }
+  });
+</script>
+
+<script src="hintergrund.js"></script>
+</body>
+</html>

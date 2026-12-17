@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>werk1</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  body { padding: 28px 32px 48px; }
+  .titel { font-size: clamp(64px, 14vw, 150px); line-height: 0.9; letter-spacing: -0.02em; margin-bottom: 18px; }
+  .binaer { font-size: 15px; line-height: 1.6; max-width: 640px; margin-bottom: 22px; }
+  .info { font-size: 20px; line-height: 1.5; margin-bottom: 22px; }
+  .text { font-size: 17px; line-height: 1.6; max-width: 560px; margin-bottom: 28px; }
+  .code { font-size: 13px; line-height: 1.5; color: #999; margin-bottom: 28px; }
+  .zu { font-size: 14px; }
+</style>
+</head>
+<body>
+
+<!--
+  Das ist die Unterseite "werk1". Alles hier drin ist Platzhalter:
+  Titel, Info-Zeilen und Text einfach überschreiben.
+  Für weitere Werke diese Datei kopieren (werk2.html ...) und in index.html
+  in der Liste LINKS einen neuen Eintrag ergänzen.
+-->
+
+<div class="titel f-hika">WORK 1</div>
+
+<div class="binaer f-jb-xb">
+  <span class="bin mix" data-text="werk1" data-repeat="6"></span>
+</div>
+
+<div class="info f-array">
+  Title: placeholder<br>
+  Year: 2026<br>
+  Artist: name
+</div>
+
+<div class="text f-jb-l">
+  The text about the work goes here. It can be short, fragmented or incomplete,
+  just like the archive itself.
+</div>
+
+<div class="code f-jb-t pre">&lt;img src="images/werk1.jpg"&gt;
+&lt;!-- Bild hier einfügen --&gt;</div>
+
+<a class="zu f-jb-i" href="#" onclick="window.close(); return false;">close</a>
+
+<script>
+  const zuBytes = s =>
+    [...s].map(c => c.charCodeAt(0).toString(2).padStart(8, '0'));
+
+  const SCHRIFTEN = ['f-hika', 'f-hika-o', 'f-jb-m', 'f-jb-xb',
+                     'f-array', 'f-jb-t', 'f-jb-i', 'f-jb-b', 'f-jb-xbi'];
+
+  document.querySelectorAll('.bin').forEach(el => {
+    const klar = el.dataset.text;
+    const n = parseInt(el.dataset.repeat || '1', 10);
+    const bytes = Array.from({ length: n }, () => zuBytes(klar)).flat();
+    el.setAttribute('aria-label', klar);
+
+    if (el.classList.contains('mix')) {
+      bytes.forEach((b, i) => {
+        const s = document.createElement('span');
+        s.className = SCHRIFTEN[Math.floor(Math.random() * SCHRIFTEN.length)];
+        s.textContent = b;
+        el.append(s, i < bytes.length - 1 ? ' ' : '');
+      });
+    } else {
+      el.textContent = bytes.join(' ');
+    }
+  });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>decode</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!--
+  AUFBAU
+  Fester Kopf (NET.ART) und fester Fuss (net.art): bleiben beim Scrollen stehen.
+  Dazwischen vier Bänder untereinander:
+    band-1   Einstieg
+    raster   alle Rhizome-Links, automatisch in gleicher Farbe und Schrift
+    band-3   Chaos: alle anderen Links, Code-Ausschnitte, Binärcode
+    band-4   Ende: Unterseiten und Impressum
+
+  Schriften (alle lokal im Ordner "fonts"):
+  f-hika  = HIKARUMONO  (gepunktet)
+  f-array = Array       (serifenlos)
+  f-jb-*  = JetBrains Mono in verschiedenen Schnitten (t = thin, l = light, i = italic,
+            m = medium, b = bold, xb = extrabold, xbi = extrabold italic)
+
+  Blöcke in einem Band:
+  .blk             = ein Block, Position über --x (links), --y (oben), --w (Breite), --r (Drehung)
+                     alles in vw, die Seite skaliert also wie ein Plakat
+  .bin + data-text = Text wird in Binärcode umgewandelt, data-repeat wiederholt ihn
+  .mix             = jedes Byte bekommt zufällig eine andere Schrift
+  Bei jedem Laden verschiebt sich jeder Block minimal. Geordnet, aber nie gleich.
+-->
+
+<div id="dichte"></div>
+
+<div id="gross" class="f-hika" aria-label="net art">
+  <div class="net">NET</div>
+  <div class="art">ART</div>
+  <div class="punkt f-array">net<br>art</div>
+
+</div>
+
+<div class="schriften">
+  <span class="f-jb-l">fonts {</span>
+  <span class="f-hika">Hikarumono</span>
+  <span class="f-array">Array</span>
+  <span class="f-jb-xb">JetBrains Mono</span>
+  <span class="f-phos">Phosphene</span>
+  <span class="f-jb-l">}</span>
+</div>
+
+<main id="feld">
+
+  <!-- ===== Band 1: Einstieg ===== -->
+  <section class="band" id="band-1">
+    <div class="etikett f-jb-l">&lt;!-- einstieg --&gt;</div>
+    <div class="blk fest f-jb-l" style="--x:4; --y:0; --w:20; height:2vw; line-height:2vw; font-size:0.9vw; background:#f4f1e8; padding:0 0.4vw">// hover to decode, click to open</div>
+    <div class="blk fest f-array s-l" style="--x:4; --y:20; --w:36; height:4vw; line-height:4vw; background:#f4f1e8; padding:0 0.8vw">decode</div>
+    <div class="blk fest f-jb-l" style="--x:4; --y:24; --w:28; height:2vw; line-height:2vw; font-size:0.9vw; background:#f4f1e8; padding:0 0.8vw">A counter-archive of Net Art</div>
+
+    <!-- JODI-Link kommt per Script hierher (siehe LINKS) -->
+
+    <div class="blk pre f-hika xl-code" style="--x:4; --y:28; --w:96">font-family: 'Hikarumono';</div>
+    <div class="blk pre f-array xl-code" style="--x:4; --y:32; --w:96">font-family: 'Array';</div>
+    <div class="blk pre f-jb-l xl-code" style="--x:4; --y:36; --w:96">font-family: 'JetBrains Mono';</div>
+    <div class="blk pre f-phos xl-code" style="--x:4; --y:40; --w:96">font-family: 'Phosphene';</div>
+
+    <div class="blk pre f-jb-xbi s-m" style="--x:63; --y:9; --w:34; --r:2">&lt;a class="bin"
+   href="https://<span class="hl">rhizome</span>.org/"
+   data-text="rhizome"&gt;</div>
+  </section>
+
+  <!-- ===== Band 2: Raster. Alle Links mit "rhizome.org" landen automatisch hier ===== -->
+  <section class="band" id="raster-band">
+    <div class="etikett f-jb-l">&lt;!-- rhizome.org --&gt;</div>
+    <div id="raster"></div>
+  </section>
+
+  <!-- ===== Band 3: Chaos ===== -->
+  <section class="band" id="band-3">
+    <div class="etikett f-jb-l">&lt;!-- rest --&gt;</div>
+
+    <!-- Tumblr, Shredder, Olia, Riot, Visualmusic kommen per Script hierher (siehe LINKS) -->
+
+    <div class="blk pre f-jb-m s-m" style="--x:4; --y:15; --w:36; --r:0.6">.blk {
+  position: <span class="hl">absolute</span>;
+  left: calc(var(--x) * 1vw);
+  transform: rotate(0.4deg);
+}</div>
+
+    <div class="blk pre f-jb-t s-m" style="--x:34; --y:27; --w:30; --r:-1">document.querySelectorAll(
+  '.bin'
+).forEach(el =&gt; {
+  padStart(8, '0')</div>
+
+    <div class="blk f-hika s-l" style="--x:2; --y:34; --w:44; --r:0.4">
+      <span class="bin" data-text="html" data-repeat="3"></span>
+    </div>
+    <div class="blk f-jb-xb s-l" style="--x:54; --y:32; --w:42; --r:-0.5">
+      <span class="bin mix" data-text="echo" data-repeat="3"></span>
+    </div>
+
+    <div class="blk f-jb-xb s-m" style="--x:3; --y:57; --w:22; --r:-1.2">
+      //next<br>next
+    </div>
+    <div class="blk f-array s-m" style="--x:30; --y:56; --w:62">
+      The archive is never complete, every page is missing.<br>
+      <span class="f-jb-l">&lt;p&gt;The archive is never complete, &lt;i&gt;every page is missing&lt;/i&gt;.&lt;/p&gt;</span><br>
+      <span class="f-jb-xbi">&lt;hr style="width:50%;text-align:left;margin-left:0"&gt;</span>
+    </div>
+
+    <div class="blk pre f-jb-l s-xs grau" style="--x:38; --y:60.5; --w:58">@font-face { font-family: 'Hikarumono'; src: url('fonts/HIKARUMONO-Regular.otf'); }
+@font-face { font-family: 'JetBrains Mono'; src: url('fonts/JetBrainsMono-Regular.otf'); }</div>
+  </section>
+
+  <!-- ===== Band 4: Ende ===== -->
+  <section class="band" id="band-4">
+    <div class="etikett f-jb-l">&lt;!-- ende --&gt;</div>
+
+    <div class="blk f-hika s-m" style="--x:3; --y:3; --w:92; --r:0.3">
+      <span class="bin mix" data-text="404 not found" data-repeat="3"></span>
+    </div>
+
+    <!-- info und impressum kommen per Script hierher (siehe LINKS) -->
+
+    <div class="blk pre f-jb-i s-m" style="--x:4; --y:21; --w:36; --r:-0.5">&lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</div>
+  </section>
+
+</main>
+
+
+
+<div id="vorschau"></div>
+
+<script>
+  // ---------------------------------------------------------
+  // MODI: 8 feste Layouts. Ohne Angabe wird bei jedem Laden zufaellig einer der 8 gewaehlt.
+  // Fest: index.html?mode=3   |   Zufall: index.html
+  // Jeder Modus ist ein Startwert (SEEDS). Anderes Layout? Zahl in der Liste austauschen.
+  // ---------------------------------------------------------
+  const echt = Math.random.bind(Math);                 // echter Zufall (Klick-Animationen, Pop-ups)
+  const RASTER = 4;                                    // Rasterweite in vw: ALLES richtet sich danach (gleich wie background-size in style.css)
+  const MODI = 8;
+  const SEEDS = [101, 202, 303, 404, 505, 606, 707, 808];
+  const modusParam = parseInt(new URLSearchParams(location.search).get('mode'), 10);
+  const MODUS_FEST = modusParam >= 1 && modusParam <= MODI;
+  const MODUS = MODUS_FEST ? modusParam : 1 + Math.floor(echt() * MODI);
+  (function () {                                       // ab hier liefert Math.random die Zahlen des Modus
+    let a = SEEDS[MODUS - 1] >>> 0;
+    Math.random = () => {
+      a = (a + 0x6D2B79F5) >>> 0;
+      let t = Math.imul(a ^ (a >>> 15), a | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  })();
+
+
+  // Jeder Modus hat ein eigenes Mass an Fülle, damit nicht alle gleich voll sind:
+  //   text   = Anteil der freien Textblöcke, die stehen bleiben (1 = alle)
+  //   felder = Anteil der Code-Felder, die stehen bleiben (1 = alle)
+  //   farbe  = Menge der Farbflächen (Blobs, Streifen, Balken), 1 = wie bisher
+  //   creme  = zusätzliche Creme-Bänder (mehr = ruhiger und heller)
+  const PROFILE = [
+    { name: 'dense',  text: 1.00, felder: 1.00, farbe: 1.0,  creme: 0 },
+    { name: 'full',   text: 0.85, felder: 0.85, farbe: 1.2,  creme: 0 },
+    { name: 'medium', text: 0.65, felder: 0.65, farbe: 1.0,  creme: 1 },
+    { name: 'airy',   text: 0.45, felder: 0.45, farbe: 1.0,  creme: 2 },
+    { name: 'color',  text: 0.30, felder: 0.30, farbe: 1.8,  creme: 0 },
+    { name: 'calm',   text: 0.30, felder: 0.35, farbe: 0.5,  creme: 3 },
+    { name: 'sparse', text: 0.15, felder: 0.20, farbe: 0.8,  creme: 2 },
+    { name: 'mono',   text: 0.20, felder: 0.12, farbe: 0.2,  creme: 0, mono: true },   // nur Schwarz und Weiss, ganz minimal
+  ];
+  const P = PROFILE[MODUS - 1];
+  document.body.classList.toggle('mono', !!P.mono);   // Schwarz-Weiss-Modus: Farben kommen aus style.css (body.mono)
+
+  // Modus-Schalter oben rechts: zurueck, Nummer, weiter, Zufall (Aussehen steckt direkt hier, ohne style.css)
+  if (!window.matchMedia('(max-aspect-ratio: 3/4)').matches) {
+    const box = document.createElement('div');
+    box.id = 'modus';
+    box.style.cssText = 'position:fixed;top:12px;right:16px;z-index:2147483000;display:flex;align-items:center;gap:2px;' +
+      "font:300 12px/1 'JetBrains Mono',monospace;background:#f4f1e8;color:#151515;border:1px solid #151515;padding:5px 10px;opacity:.85;";
+    const link = (href, text, titel, aktiv) => '<a href="' + href + '" title="' + titel + '" style="color:#151515;text-decoration:none;cursor:pointer;padding:3px 4px;' +
+      (aktiv ? 'background:#151515;color:#f4f1e8;' : '') + '">' + text + '</a>';
+    let html = '';
+    for (let i = 1; i <= MODI; i++) html += link('?mode=' + i, String(i).padStart(2, '0'), PROFILE[i - 1].name, i === MODUS);
+    box.innerHTML = html + '<span style="margin-left:6px;opacity:.5">|</span>' + link(location.pathname, 'random', 'random mode', false);
+    document.body.append(box);
+  }
+
+  const zuBytes = s =>
+    [...s].map(c => c.charCodeAt(0).toString(2).padStart(8, '0'));
+
+  // Auswahl für die gemischten Blöcke (Häufigkeit über Wiederholung steuern)
+  const SCHRIFTEN = [
+    'f-hika', 'f-hika', 'f-hika-o',
+    'f-jb-m', 'f-jb-m',
+    'f-array', 'f-array-o',
+    'f-jb-t', 'f-jb-l', 'f-jb-i', 'f-jb-b', 'f-jb-xb', 'f-jb-xbi'
+  ];
+  const zufall  = (a, b) => a + echt() * (b - a);          // echter Zufall (Animationen, Pop-ups)
+  const zufallL = (a, b) => a + Math.random() * (b - a);   // Layout: folgt dem Modus
+
+  // ---------------------------------------------------------
+  // LINKS: hier trägst du alle Links ein. Jeder wird ein Binär-Block, der trotzdem anklickbar ist.
+  //
+  // RHIZOME-LINKS: Jede Adresse mit "rhizome.org" wird automatisch grün, bekommt die gleiche
+  //   Schrift wie alle anderen Rhizome-Links und landet im Raster. Es braucht nur href.
+  //   (Farbe und Schrift ändern: in style.css bei  a.rhizome  und  --gruen)
+  //
+  // ALLE ANDEREN LINKS: jeder frei gestaltet.
+  //   href   = Ziel des Links (wird auch als Klartext beim Hover gezeigt)
+  //   band   = in welches Band: 'band-1', 'band-3' oder 'band-4'
+  //   font   = Schrift (f-hika, f-array, f-jb-t / -l / -i / -m / -b / -xb / -xbi ...)
+  //   size   = Grösse (s-xs, s-m, s-l)
+  //   x, y   = Position im Band in vw  |  w = Breite in vw  |  r = Drehung in Grad
+  //   grau   = true macht den Block hellgrau
+  //   mix    = true gibt jedem Byte eine zufällige Schrift
+  //   repeat = wiederholt den Code (mehr = längerer Block)
+  // ---------------------------------------------------------
+  // Alle Links als kleines Pop-up-Fenster öffnen? true = ja, false = normaler neuer Tab.
+  // Einzelne Links: im Eintrag  popup: true  setzen (Grösse mit fensterB / fensterH in Pixel).
+  const ALLE_ALS_FENSTER = false;
+
+  const WERK_FONT = 'f-jb-m', WERK_SIZE = 's-w', WERK_W = 24;   // gemeinsame Schrift, Grösse und Breite der pinken Links
+  const RZ_BYTES = 18;                                            // so viele Bytes Code zeigt jede grüne Rhizome-Box
+  const WERK_BYTES = 20;                                          // so viele Bytes Code zeigt jeder pinke Link (gleiche Länge = gleiche Höhe)
+
+  const LINKS = [
+    // ----- Rhizome: nur href nötig -----
+    { name: 'rhizome-1', aktion: 'bogen', href: 'https://static-files.rhizome.org/Q2378/index.html' },
+    { name: 'rhizome-2', aktion: 'schleife', href: 'http://static-files.rhizome.org/Q2414/' },
+    { name: 'rhizome-3', aktion: 'welle', href: 'https://system-landscapes.rhizome.org/' },
+    { name: 'rhizome-4', aktion: 'gerade', href: 'https://static-files.rhizome.org/Q1763/codecity_rhizome/index.html' },
+    { name: 'rhizome-5', aktion: 'bogen', href: 'https://static-files.rhizome.org/Q1991/barcode/noise_01.html' },
+    { name: 'rhizome-6', aktion: 'schleife', href: 'https://static-files.rhizome.org/Q1817/HTMLdna.html' },
+    { name: 'rhizome-7', aktion: 'welle', href: 'https://static-files.rhizome.org/Q3300/gridSol-precomp2/gridSol-precomp2.html' },
+    { name: 'rhizome-8', aktion: 'zickzack', href: 'https://static-files.rhizome.org/Q3573/ico.html' },
+
+    // ----- Band 1: Einstieg -----
+    // Pinke Werk-Links: alle gleich gross (Schrift, Groesse, Breite und Laenge des Codes sind gleich).
+    // Nur Position (x, y in vw) und Band unterscheiden sich.
+    { name: 'jodi', aktion: 'zickzack', band: 'band-1', href: 'https://wwwwwwwww.jodi.org/100cc/zxcvb/index.html',
+      font: WERK_FONT, size: WERK_SIZE, x: 42, y: 5,  w: WERK_W, r: 0 },
+
+    { name: 'dancing-girl', aktion: 'gerade', band: 'band-3', href: 'https://realdancingirl.tumblr.com/post/49083676418/real-dancing-girl-red-smooth-hula-small-size-100',
+      font: WERK_FONT, size: WERK_SIZE, x: 5,  y: 7,  w: WERK_W, r: 0 },
+
+    { name: 'shredder', aktion: 'schleife', band: 'band-3', href: 'https://potatoland.org/shredder/',
+      font: WERK_FONT, size: WERK_SIZE, x: 40, y: 26, w: WERK_W, r: 0 },
+
+    { name: 'lialina', aktion: 'welle', band: 'band-3', href: 'http://olia.lialina.work/',
+      font: WERK_FONT, size: WERK_SIZE, x: 70, y: 9,  w: WERK_W, r: 0 },
+
+    { name: 'riot', aktion: 'bogen', band: 'band-3', href: 'https://potatoland.org/riot/',
+      font: WERK_FONT, size: WERK_SIZE, x: 8,  y: 44, w: WERK_W, r: 0 },
+
+    { name: 'nextopera', aktion: 'bogen', band: 'band-3', href: 'https://www.visualmusic.it/nextopera/index.html',
+      font: WERK_FONT, size: WERK_SIZE, x: 68, y: 44, w: WERK_W, r: 0 },
+
+    // ----- Band 4: Unterseiten, öffnen als Pop-up-Fenster wie bei Shredder -----
+    { band: 'band-4', href: 'info.html',
+      font: 'f-jb-b',  size: 's-m',  x: 42, y: 14, w: 22, r: 0,
+      popup: true, fensterB: 700, fensterH: 640, fensterX: 220, fensterY: 80 },
+
+    // Impressum, bewusst klein und grau
+    { band: 'band-4', href: 'impressum.html',
+      font: 'f-hika',  size: 's-xs', x: 62, y: 25, w: 34, r: 0, grau: true,
+      popup: true, fensterB: 620, fensterH: 560, fensterX: 300, fensterY: 160 }
+  ];
+
+  const istRhizome = href => /rhizome\.org/i.test(href);
+  const raster = document.getElementById('raster');
+
+  const rzLinks = [];
+
+  // Aus der Liste Blöcke bauen (vor dem Umwandeln in Binärcode)
+  LINKS.forEach(l => {
+    const a = document.createElement('a');
+    a.className = 'bin' + (l.mix ? ' mix' : '') + (l.name || istRhizome(l.href) ? '' : ' intern');   // intern = Info und Impressum (nicht pink)
+    a.href = l.href;
+    a.target = '_blank';
+    a.rel = 'noopener';
+    a.dataset.text = l.href;
+    a._l = l;
+    // Rhizome-Links: beim Klick erscheinen Bilder am Cursor. Alle anderen Links: Fahrt auf dem Pfad.
+    // Rhizome-Links: beim Klick Bilder am Cursor.
+    // Alle anderen Links: beim Hover startet die Fahrt auf dem Pfad (nicht beim Klick).
+    if (l.name && istRhizome(l.href)) a.addEventListener('click', e => stempel(l, e.clientX, e.clientY));
+    if (l.name && !istRhizome(l.href)) {
+      a.addEventListener('pointerenter', () => {
+        if (aktiveFahrt && aktiveFahrt.link === l) return;   // derselbe Link: Fahrt läuft schon
+        pfadFahrt(l);                                          // neuer Link: ersetzt die laufende Fahrt
+      });
+    }
+    if (l.repeat) a.dataset.repeat = l.repeat;
+    if (l.name && !istRhizome(l.href)) a.dataset.bytes = WERK_BYTES;   // gleiche Länge für alle pinken Links
+    if (l.name && istRhizome(l.href)) a.dataset.bytes = RZ_BYTES;       // Rhizome-Boxen bleiben kompakt und gleich lang
+
+    // Pop-up-Fenster (feste Position mit fensterX / fensterY, sonst zufällig)
+    if (ALLE_ALS_FENSTER || l.popup) {
+      a.addEventListener('click', e => {
+        e.preventDefault();
+        const b = l.fensterB || 640;
+        const h = l.fensterH || 480;
+        const links = l.fensterX ?? Math.round(zufall(0, Math.max(screen.availWidth - b, 0)));
+        const oben  = l.fensterY ?? Math.round(zufall(0, Math.max(screen.availHeight - h, 0)));
+        window.open(l.href, '_blank', `popup,width=${b},height=${h},left=${links},top=${oben}`);
+      });
+    }
+
+    // Rhizome: Kachel im Raster, alle gleich
+    if (istRhizome(l.href)) {
+      a.classList.add('rhizome');
+      rzLinks.push(a);
+      return;
+    }
+
+    // Alle anderen: freier Block im gewählten Band
+    const blk = document.createElement('div');
+    blk.className = ['blk', l.font, l.size, l.grau ? 'grau' : '', (l.name && !istRhizome(l.href)) ? 'werk' : ''].filter(Boolean).join(' ');
+    blk.style.cssText = `--x:${l.x}; --y:${l.y}; --w:${l.w}; --r:${l.r || 0}`;
+    blk.append(a);
+    document.getElementById(l.band || 'band-3').append(blk);
+  });
+  // Binärcode erzeugen
+  [...document.querySelectorAll('.bin'), ...rzLinks].forEach(el => {   // rzLinks: Rhizome-Links sind noch nicht im Dokument
+    const klar = el.dataset.text;
+    const n = parseInt(el.dataset.repeat || '1', 10);
+    let bytes = Array.from({ length: n }, () => zuBytes(klar)).flat();
+    const fix = parseInt(el.dataset.bytes || '0', 10);               // feste Länge: Code wird abgeschnitten bzw. wiederholt
+    if (fix) bytes = Array.from({ length: fix }, (_, i) => bytes[i % bytes.length]);
+    el.setAttribute('aria-label', klar);
+
+    if (el.classList.contains('mix')) {
+      // jedes Byte in einer zufälligen Schrift
+      bytes.forEach((b, i) => {
+        const s = document.createElement('span');
+        s.className = SCHRIFTEN[Math.floor(Math.random() * SCHRIFTEN.length)];
+        s.textContent = b;
+        el.append(s, i < bytes.length - 1 ? ' ' : '');
+      });
+    } else {
+      el.textContent = bytes.join(' ');
+    }
+  });
+
+  // Alle freien Blöcke rasten mit Position und Breite auf dem Raster ein (ganze Rasterfelder)
+  document.querySelectorAll('.blk').forEach(el => {
+    const g = v => Math.round(v / RASTER) * RASTER;
+    const wert = n => parseFloat(el.style.getPropertyValue(n));
+    const x = Math.max(0, g(wert('--x')));
+    const y = Math.max(0, g(wert('--y')));
+    let w = Math.max(RASTER, g(wert('--w')));
+    if (x + w > 100) w = Math.max(RASTER, 100 - x);
+    el.style.setProperty('--x', x);
+    el.style.setProperty('--y', y);
+    el.style.setProperty('--w', w);
+  });
+
+  // Freie Textblöcke (ohne Link, ohne Titel) werden je nach Modus ausgedünnt
+  document.querySelectorAll('.blk').forEach(el => {
+    if (el.classList.contains('fest') || el.classList.contains('werk') || el.querySelector('a')) return;
+    if (Math.random() > P.text) el.style.display = 'none';
+  });
+
+  // ---------- Dichtes Feld über die ganze Seite ----------
+  // Oben dicht wie eine Karte, nach unten bricht das Raster auf: Felder werden kleiner, kippen
+  // leicht, fallen weg und lösen sich in einzelne Splitter auf.
+  // Grün gibt es nur für Rhizome-Links: 8 Felder, gleichmässig von oben nach unten verteilt, R01 ... R08.
+  (function baueFeld() {
+    const r = (a, b) => a + Math.random() * (b - a);
+    const WORTE = ['null', 'none', 'time', 'fill', 'rhizome', 'net', 'art', '0101', '1110', '</a>',
+                   'href', '//', 'www', '404', 'index', '.html', 'x', '$', '§', '{ }', '=>'];
+    const FONTS = ['f-hika', 'f-jb-m', 'f-jb-t', 'f-jb-l', 'f-jb-b', 'f-array', 'f-hika-o', 'f-jb-xb'];
+    const hochkant = window.matchMedia('(max-aspect-ratio: 3/4)').matches;
+
+    // Hochkant: nur eine Liste der Rhizome-Links, ohne Füllung
+    if (hochkant) {
+      rzLinks.forEach((a, i) => {
+        const d = document.createElement('div');
+        d.className = 'zelle zelle-rz';
+        const num = document.createElement('div');
+        num.className = 'rz-nr';
+        num.textContent = 'R' + String(i + 1).padStart(2, '0') + ' / 08 (0)';
+        d.append(num, a);
+        raster.append(d);
+      });
+      return;
+    }
+
+    const BREITE = 100;
+    const HOEHE = document.documentElement.scrollHeight / (window.innerWidth / 100);
+    const dichte = document.getElementById('dichte');
+    const blaetter = [];
+    const VORN_ANTEIL = 0.22;          // Anteil der Code-Felder, die nach vorne treten (0 = keine, 1 = alle)
+    const SCHRAEG = 0;                 // 0 = Felder gerade, 1 = leicht gekippt (Blöcke: --schraeg in style.css)
+    const FLAECHEN_ANTEIL = 0;         // eckige Füllfarben in den kleinen Feldern (0 = aus, 0.5 = die Hälfte)
+    const BAND_MIN = 14, BAND_MAX = 34; // Höhe der Farbbänder in vw (grösser = ruhiger)
+    const gr = v => Math.max(RASTER, Math.round(v / RASTER) * RASTER);   // auf ganze Rasterfelder runden
+    const halb = RASTER / 2;
+    const BLOBS = Math.max(1, Math.round(11 * P.farbe));     // Anzahl Glitch-Flächen (je nach Modus)
+    const STRICHE = Math.max(1, Math.round(9 * P.farbe));    // Anzahl Glitch-Streifen (je nach Modus)
+    const BALKEN = Math.max(1, Math.round(3 * P.farbe));     // Anzahl gerade Rechtecke / Balken (je nach Modus)
+    // Flächenfarben. dunkel:true = Schrift darauf wird hell. Mehrfach eintragen = häufiger.
+    const MONO = !!P.mono;
+    const FLAECHEN = MONO ? [{ farbe: '#151515', dunkel: true }] : [
+      { farbe: '#e6e4dc' }, { farbe: '#e6e4dc' }, { farbe: '#e6e4dc' },   // Creme
+      { farbe: '#2455b8', dunkel: true },                    // Blau
+      { farbe: '#9b5cff', dunkel: true },                    // Violett
+      { farbe: '#5D00FF', dunkel: true },                    // Electric Indigo
+      { farbe: '#ff8a3d' }, { farbe: '#a9cdf5' },            // Hellorange, Hellblau
+      { farbe: '#6ff3ff' },                                  // Electric Blue
+      { farbe: '#f2502b' },                                  // Orange-Rot
+    ];
+    // Bänder (ruhiger Grund): meist Creme, selten Farbe
+    // Grundfläche: fast nur Farbe, nur ein Creme-Band als Ruhepunkt (mehr Creme = ruhiger, weisser)
+    // Pink und Grün/Lime kommen hier NICHT vor: Diese Farben gehören den Links (pink = Werke, grün = Rhizome).
+    const BAND_FARBEN = MONO ? [{ farbe: '#f4f1e8' }] : [
+      { farbe: '#e6e4dc' },
+      { farbe: '#9fd3ea' }, { farbe: '#ff8a3d' },
+      { farbe: '#6ff3ff' }, { farbe: '#a9cdf5' }, { farbe: '#9b5cff', dunkel: true }, { farbe: '#5D00FF', dunkel: true },
+      { farbe: '#2455b8', dunkel: true }, { farbe: '#f2502b' },
+    ];
+    for (let i = 0; i < P.creme; i++) BAND_FARBEN.push({ farbe: '#e6e4dc' });   // Modus: mehr Creme-Bänder = ruhiger
+    const KANTEN_GLITCH = MONO ? 0 : 9;   // Glitch-Streifen pro Bandkante (0 = gerade Kanten)
+    const BALKEN_FARBEN = MONO ? ['#151515'] : ['#1C1C1C', '#ff8a3d', '#1C1C1C'];   // Schwarz nur als dünner Balken
+    const STRICH_FARBEN = MONO ? ['#151515'] : ['#f2502b', '#ff8a3d', '#6ff3ff', '#5D00FF', '#1C1C1C', '#9fd3ea', '#2455b8'];
+    const FARBPAARE = [ ['#e8e5dc', '#2455b8'], ['#a9cdf5', '#151515'], ['#f2502b', '#fff6e0'] ];   // nur für FLAECHEN_ANTEIL
+
+    // Das Feld wird nur an Rasterlinien geteilt: alle Felder sind ganze Vielfache von RASTER
+    const HG = Math.ceil(HOEHE / RASTER) * RASTER;
+    (function teile(x, y, w, h, t) {
+      const kannV = w >= 2 * RASTER, kannH = h >= 2 * RASTER;
+      const stop = t >= 3 && (w * h < r(50, 260) || Math.random() < 0.1);
+      if (stop || (!kannV && !kannH)) { blaetter.push({ x, y, w, h }); return; }
+      let senkrecht = w / h > 1.25 ? true : h / w > 1.25 ? false : Math.random() < 0.5;
+      if (senkrecht && !kannV) senkrecht = false;
+      if (!senkrecht && !kannH) senkrecht = true;
+      const k = r(0.3, 0.7);
+      if (senkrecht) {
+        const c = Math.min(w - RASTER, Math.max(RASTER, gr(w * k)));
+        teile(x, y, c, h, t + 1); teile(x + c, y, w - c, h, t + 1);
+      } else {
+        const c = Math.min(h - RASTER, Math.max(RASTER, gr(h * k)));
+        teile(x, y, w, c, t + 1); teile(x, y + c, w, h - c, t + 1);
+      }
+    })(0, 0, BREITE, HG, 0);
+
+    // 8 Rhizome-Felder: je das grösste Feld aus einem Achtel der Seitenhöhe
+    // Sie liegen nie unter pinken Links, Titel oder Hinweiszeile: der Titel jeder Box bleibt lesbar.
+    const einheit = window.innerWidth / 100;
+    const sperrVw = [...document.querySelectorAll('.blk')].filter(e => e.querySelector('a') || e.classList.contains('fest')).map(e => {
+      const q = e.getBoundingClientRect();
+      return { x: q.left / einheit, y: (q.top + window.scrollY) / einheit, w: q.width / einheit, h: q.height / einheit };
+    });
+    const ueber = (b, m, hmin) => sperrVw.some(q => b.x - m < q.x + q.w && b.x + b.w + m > q.x && b.y - m < q.y + q.h && b.y + Math.max(b.h, hmin) + m > q.y);
+    const gewaehlt = [];
+    for (let k = 0; k < rzLinks.length; k++) {
+      const von = HOEHE * k / rzLinks.length, bis = HOEHE * (k + 1) / rzLinks.length;
+      // Stufe 1: grosszuegig frei, Stufe 2: knapp frei, Stufe 3: das groesste Feld (Notfall)
+      const stufen = [{ f: 0, bestA: 0, best: -1 }, { f: 0, bestA: 0, best: -1 }];
+      let notfall = -1, nf = 0;
+      blaetter.forEach((b, i) => {
+        const yc = b.y + b.h / 2;
+        if (yc < von || yc >= bis) return;
+        const a = b.w * b.h;
+        if (a > nf) { nf = a; notfall = i; }
+        if (a > stufen[0].bestA && !ueber(b, 2, 16)) { stufen[0].bestA = a; stufen[0].best = i; }
+        if (a > stufen[1].bestA && !ueber(b, 0, 0)) { stufen[1].bestA = a; stufen[1].best = i; }
+      });
+      gewaehlt.push(stufen[0].best >= 0 ? stufen[0].best : stufen[1].best >= 0 ? stufen[1].best : notfall);
+    }
+
+    blaetter.forEach((b, i) => {
+      const rz = gewaehlt.indexOf(i);
+      const tief = Math.min(1, Math.max(0, (b.y + b.h / 2) / HOEHE));   // 0 oben, 1 unten
+      // Auflösung nach unten: Felder fallen weg, schrumpfen, verschieben sich, kippen
+      if (rz < 0 && (Math.random() > P.felder || Math.random() > 1 - 0.96 * Math.pow(tief, 1.1))) return;   // P.felder: Modus bestimmt, wie viele Felder stehen bleiben
+      const s = rz >= 0 ? 1 : 1 - 0.65 * tief * Math.random();
+      const w = rz >= 0 ? Math.min(b.w, 6 * RASTER) : Math.min(b.w, Math.max(RASTER, gr(b.w * s)));
+      const h = rz >= 0 ? Math.min(b.h, 4 * RASTER) : Math.min(b.h, Math.max(RASTER, gr(b.h * s)));
+      const x = b.x + gr((b.w - w) * Math.random());
+      const y = b.y + gr((b.h - h) * Math.random());
+      const d = document.createElement('div');
+      d.className = 'zelle';
+      d.style.cssText = `left:${x}vw; top:${y}vw; width:${w}vw; height:${h}vw;`;
+      if (rz >= 0) {
+        d.classList.add('zelle-rz');
+        const num = document.createElement('div');
+        num.className = 'rz-nr';
+        num.textContent = 'R' + String(rz + 1).padStart(2, '0') + ' / 08 (0)';
+        d.append(num, rzLinks[rz]);
+      } else {
+        const art = Math.random();
+        const text = Array.from({ length: 160 }, () => WORTE[Math.floor(Math.random() * WORTE.length)]).join(Math.random() < 0.5 ? '' : ' ');
+        d.classList.add(FONTS[Math.floor(Math.random() * FONTS.length)]);
+        if (art < 0.40) { d.classList.add('z-text'); d.textContent = text; }
+        else if (art < 0.62) { d.classList.add('z-schwarz'); d.textContent = text; }
+        else if (art < 0.76) { d.classList.add('z-grau'); d.textContent = text; }
+        else if (art < 0.86) { d.classList.add('z-umriss'); d.textContent = text; }
+        else if (art < 0.93) { d.classList.add('z-label'); d.textContent = WORTE[Math.floor(Math.random() * 7)]; }
+      }
+      // Farbflächen: Fläche + Schriftfarbe (hier ändern). Kein Grün, das gehört den Rhizome-Boxen.
+      if (rz < 0 && Math.random() < FLAECHEN_ANTEIL) {
+        const p = FARBPAARE[Math.floor(Math.random() * FARBPAARE.length)];
+        d.style.background = p[0];
+        d.style.color = p[1];
+              }
+      dichte.append(d);
+    });
+
+    // ---------- Farbflächen: Bänder und Blobs hinter allem ----------
+    const lage = document.createElement('div');
+    lage.className = 'flaechen-lage';
+    const NS = 'http://www.w3.org/2000/svg';
+    const formen = [];                                   // für die Hell/Dunkel-Prüfung
+    const wahl = () => FLAECHEN[Math.floor(Math.random() * FLAECHEN.length)];
+
+    // 1) Bänder: ganze Seitenbreite, wechselnde Höhe, lückenlos von oben nach unten
+    let vorher = null;
+    for (let y = 0; y < HOEHE; ) {
+      const bh = gr(r(BAND_MIN, BAND_MAX));
+      let f = BAND_FARBEN[Math.floor(Math.random() * BAND_FARBEN.length)];
+      if (vorher && f.farbe === vorher.farbe) f = BAND_FARBEN[(BAND_FARBEN.indexOf(f) + 1) % BAND_FARBEN.length];
+      const d = document.createElement('div');
+      d.className = 'flaeche';
+      d.style.cssText = `left:0; top:${y}vw; width:100vw; height:${bh + 0.1}vw; background:${f.farbe};`;
+      lage.append(d);
+      formen.push({ el: d, dunkel: f.dunkel });
+      // Kante zum vorigen Band: kleine versetzte Streifen beider Farben, damit die Bänder ineinander greifen
+      if (vorher) {
+        for (let k = 0; k < KANTEN_GLITCH; k++) {
+          const hoch = Math.random() < 0.5, g = hoch ? f : vorher;       // Farbe des Streifens
+          const sh = halb, sw = gr(r(6, 38)), sx = gr(r(0, BREITE - sw));
+          const sy = hoch ? y - sh : y;                                    // ragt nach oben bzw. nach unten über die Kante
+          const e = document.createElement('div');
+          e.className = 'flaeche';
+          e.style.cssText = `left:${sx}vw; top:${sy}vw; width:${sw}vw; height:${sh}vw; background:${g.farbe};`;
+          lage.append(e);
+          formen.push({ el: e, dunkel: g.dunkel });
+        }
+      }
+      vorher = f;
+      y += bh;
+    }
+
+    // 2) Blobs: weiche, unregelmässige Flächen, die sich überlappen
+    // Glitch-Fläche: waagrechte Streifen, die gegeneinander verschoben sind (kein erkennbares Motiv)
+    const blobPfad = (bw, bh) => {
+      const zeilen = Math.round(bh / halb), hz = 100 / zeilen;   // jede Zeile ist ein halbes Rasterfeld hoch
+      const zelle = 100 * halb / bw, snap = v => Math.round(v / zelle) * zelle;   // seitlich ebenfalls halbe Rasterfelder
+      const ph = [r(0, 6.3), r(0, 6.3)];
+      let dpath = '';
+      let versatz = 0;
+      for (let i = 0; i < zeilen; i++) {
+        if (Math.random() < 0.12) continue;                       // Zeile fehlt
+        const t = (i + 0.5) / zeilen * Math.PI;
+        const breite = (0.45 + 0.4 * Math.sin(t)) * 50 * (0.7 + 0.3 * Math.sin(ph[0] + i * 0.9));
+        if (Math.random() < 0.3) versatz = r(-28, 28);            // neuer Sprung im Versatz
+        let x0 = snap(50 - breite + versatz), x1 = snap(50 + breite + versatz * 0.6);
+        if (Math.random() < 0.08) { x0 = 0; x1 = 100; }           // durchgehender Streifen
+        x0 = Math.max(0, x0); x1 = Math.min(100, x1);
+        if (x1 - x0 < zelle * 0.9) continue;
+        const y0 = (i * hz).toFixed(2), y1 = ((i + 1) * hz + 0.1).toFixed(2);
+        dpath += `M${x0.toFixed(2)} ${y0}H${x1.toFixed(2)}V${y1}H${x0.toFixed(2)}Z`;
+      }
+      return dpath || 'M0 0H100V100H0Z';
+    };
+    for (let i = 0; i < BLOBS; i++) {
+      const f = wahl(), w = gr(r(26, 70)), hh = gr(r(16, 50));
+      const sv = document.createElementNS(NS, 'svg');
+      sv.setAttribute('viewBox', '0 0 100 100');
+      sv.setAttribute('preserveAspectRatio', 'none');
+      sv.setAttribute('class', 'flaeche');
+      sv.style.cssText = `left:${gr(r(-8, BREITE - w + 8))}vw; top:${gr(r(0, HOEHE - hh))}vw; width:${w}vw; height:${hh}vw;`;
+      const pa = document.createElementNS(NS, 'path');
+      pa.setAttribute('d', blobPfad(w, hh));
+      pa.setAttribute('fill', f.farbe);
+      sv.append(pa);
+      lage.append(sv);
+      formen.push({ el: sv, pfad: pa, dunkel: f.dunkel });
+    }
+    // 3) Balken: gerade Rechtecke wie Ausschnitte
+    for (let i = 0; i < BALKEN; i++) {
+      const f = { farbe: BALKEN_FARBEN[Math.floor(Math.random() * BALKEN_FARBEN.length)], dunkel: false }, senk = Math.random() < 0.6;
+      const w = senk ? halb : gr(r(20, 45)), hh = senk ? gr(r(16, 44)) : halb;
+      const d = document.createElement('div');
+      d.className = 'flaeche';
+      d.style.cssText = `left:${gr(r(0, BREITE - w))}vw; top:${gr(r(0, HOEHE - hh))}vw; width:${w}vw; height:${hh}vw; background:${f.farbe};`;
+      lage.append(d);
+      formen.push({ el: d, dunkel: f.dunkel });
+    }
+
+    // 4) Glitch-Streifen: dünne, versetzte Balken (statt gemalter Striche)
+    for (let i = 0; i < STRICHE; i++) {
+      const w = gr(r(14, 44)), n = Math.floor(r(2, 6)), hh = n * halb, sv = document.createElementNS(NS, 'svg');
+      const zelle = 100 * halb / w;                                  // ein halbes Rasterfeld in Breite
+      sv.setAttribute('viewBox', '0 0 100 100');
+      sv.setAttribute('preserveAspectRatio', 'none');
+      sv.setAttribute('class', 'flaeche strich');
+      sv.style.cssText = `left:${gr(r(0, BREITE - w))}vw; top:${gr(r(0, HOEHE - hh))}vw; width:${w}vw; height:${hh}vw;`;
+      let x = Math.round(r(0, 40) / zelle) * zelle;
+      for (let k = 0; k < n; k++) {
+        const pa = document.createElementNS(NS, 'rect');
+        const bw = Math.max(zelle, Math.round(r(15, 60) / zelle) * zelle);
+        pa.setAttribute('x', Math.min(x, 100 - bw).toFixed(2));
+        pa.setAttribute('y', (k * 100 / n).toFixed(2));
+        pa.setAttribute('width', bw.toFixed(2));
+        pa.setAttribute('height', (100 / n).toFixed(2));
+        pa.setAttribute('fill', STRICH_FARBEN[Math.floor(Math.random() * STRICH_FARBEN.length)]);
+        sv.append(pa);
+        x += Math.round(r(-25, 35) / zelle) * zelle;
+        x = Math.max(0, x);
+      }
+      lage.append(sv);
+    }
+    dichte.prepend(lage);
+
+
+    // 3) Schrift auf dunklen Flächen wird hell (Blöcke und Füllfelder)
+    const dunkelAn = (px, py) => {
+      for (let i = formen.length - 1; i >= 0; i--) {          // oberste Fläche zuerst
+        const F = formen[i], q = F.rect;
+        if (px < q.x || px > q.x + q.w || py < q.y || py > q.y + q.h) continue;
+        if (F.pfad && !F.pfad.isPointInFill(new DOMPoint((px - q.x) / q.w * 100, (py - q.y) / q.h * 100))) continue;
+        return F.dunkel;
+      }
+      return false;
+    };
+    // Zählt, wie viele von 16 Punkten eines Elements auf dunkler Fläche liegen
+    const dunkelAnteil = el => {
+      const r0 = el.getBoundingClientRect(), sx = window.scrollX, sy = window.scrollY;
+      let n = 0;
+      for (let i = 1; i <= 4; i++) for (let j = 1; j <= 4; j++)
+        if (dunkelAn(r0.left + sx + r0.width * i / 5, r0.top + sy + Math.min(r0.height, 120) * j / 5)) n++;
+      return n;
+    };
+    // ganz auf dunkel: Schrift hell. Teils dunkel (Kante): Aussparung = heller Grund hinter dem Text.
+    const markieren = el => {
+      const n = dunkelAnteil(el);
+      el.classList.toggle('auf-dunkel', n >= 14);
+      el.classList.toggle('aussparung', n >= 2 && n < 14);
+    };
+    const pruefen = () => {
+      formen.forEach(F => { const q = F.el.getBoundingClientRect(); F.rect = { x: q.left + scrollX, y: q.top + scrollY, w: q.width, h: q.height }; });
+      document.querySelectorAll('.blk').forEach(markieren);
+      dichte.querySelectorAll('.zelle:not(.zelle-rz)').forEach(markieren);
+
+      // Code-Felder aus dem Hintergrund treten nach vorne (nie über Links und Rhizome-Boxen)
+      const sperr = [...document.querySelectorAll('#feld a, .zelle-rz, .blk.fest')].map(e => e.getBoundingClientRect());   // auch Titel und Hinweiszeile bleiben frei
+      dichte.querySelectorAll('.zelle:not(.zelle-rz)').forEach(z => {
+        if (z._vorn === undefined) z._vorn = Math.random() < VORN_ANTEIL;
+        let ok = z._vorn;
+        if (ok) {
+          const q = z.getBoundingClientRect();
+          ok = q.width > 90 && q.height > 40 &&
+               !sperr.some(s => q.left < s.right && q.right > s.left && q.top < s.bottom && q.bottom > s.top);
+        }
+        z.classList.toggle('vorn', ok);
+      });
+    };
+
+    // ---------- Titel NET/ART: Luft schaffen, auf dunklem Grund hell werden ----------
+    const titel = ['.net', '.art', '.punkt'].map(s => document.querySelector('#gross ' + s)).filter(Boolean);
+    const TITEL_NEGATIV = false;      // true = Titel wird auf dunklem Grund hell (negativ), false = bleibt immer dunkel
+    const LUFT_ANTEIL = 0.4;          // Anteil der Texte, die dem Titel ausweichen (0 = nie, 1 = immer)
+    let kand = [], wartet = false;
+    const sammeln = () => {
+      const liste = [...document.querySelectorAll('.blk'), ...dichte.querySelectorAll('.zelle:not(.zelle-rz)')];
+      kand = liste.filter(el => !el.querySelector('a') && !el.classList.contains('fest')).map(el => {
+        const q = el.getBoundingClientRect();
+        if (el._luft === undefined) el._luft = Math.random() < LUFT_ANTEIL;
+        return { el, x: q.left + scrollX, y: q.top + scrollY, w: q.width, h: q.height };
+      });
+    };
+    const titelUpdate = () => {
+      wartet = false;
+      const tr = titel.map(t => { const q = t.getBoundingClientRect(); return { el: t, x: q.left + scrollX, y: q.top + scrollY, w: q.width, h: q.height }; });
+      // In der Mitte der Seite: Titel vorne, aller Text weicht aus
+      const rel = scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight);
+      const mitte = Math.abs(rel - 0.5) < 0.18;
+      document.body.classList.toggle('titel-mitte', mitte);
+      kand.forEach(k => {
+        const treffer = (k.el._luft || mitte) && tr.some(t => k.x < t.x + t.w && k.x + k.w > t.x && k.y < t.y + t.h && k.y + k.h > t.y);
+        k.el.classList.toggle('luft', !!treffer);
+      });
+      if (TITEL_NEGATIV) tr.forEach(t => {
+        let n = 0;
+        for (let i = 1; i <= 4; i++) for (let j = 1; j <= 4; j++) if (dunkelAn(t.x + t.w * i / 5, t.y + t.h * j / 5)) n++;
+        t.el.classList.toggle('hell', n >= 8);
+      });
+    };
+    const titelPlanen = () => { if (!wartet) { wartet = true; requestAnimationFrame(titelUpdate); } };
+    window.addEventListener('scroll', titelPlanen, { passive: true });
+    window.addEventListener('resize', () => { pruefen(); sammeln(); titelPlanen(); });
+    window.addEventListener('load', () => { pruefen(); sammeln(); titelUpdate(); });
+  })();
+
+
+  // Geordnetes Chaos: jeder freie Block verrutscht bei jedem Laden minimal.
+  // Das Raster mit den Rhizome-Links bleibt exakt an seinem Platz.
+  const JITTER = 0;   // 0 = exakt auf dem Raster. Zum Beispiel 0.6 = Blöcke verrutschen leicht (in vw)
+  document.querySelectorAll('.blk').forEach(el => {
+    el.style.setProperty('--jx', zufallL(-JITTER, JITTER).toFixed(2) + 'vw');
+    el.style.setProperty('--jy', zufallL(-JITTER, JITTER).toFixed(2) + 'vw');
+    el.style.setProperty('--jr', zufallL(-JITTER, JITTER).toFixed(2) + 'deg');
+  });
+
+  // Mauszeiger-Spur: alle paar Pixel bleibt ein Pfeil zurück und blendet aus
+  const SPUR_ABSTAND = 28;      // Pixel zwischen zwei Pfeilen (kleiner = dichtere Spur)
+  const SPUR_DAUER   = 900;     // Millisekunden, bis ein Pfeil verschwunden ist
+  let letzterPunkt = null;
+  document.addEventListener('pointermove', e => {
+    if (letzterPunkt &&
+        Math.hypot(e.clientX - letzterPunkt.x, e.clientY - letzterPunkt.y) < SPUR_ABSTAND) return;
+    letzterPunkt = { x: e.clientX, y: e.clientY };
+
+    const pfeil = document.createElement('div');
+    pfeil.className = 'spur';
+    pfeil.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`;
+    document.body.append(pfeil);
+
+    requestAnimationFrame(() => requestAnimationFrame(() => { pfeil.style.opacity = '0'; }));
+    setTimeout(() => pfeil.remove(), SPUR_DAUER);
+  });
+
+  // Hover: Klartext neben der Maus
+  const vorschau = document.getElementById('vorschau');
+  document.querySelectorAll('[data-text]').forEach(el => {
+    el.addEventListener('pointerenter', () => {
+      vorschau.textContent = '';
+      if (el._l && el._l.name && istRhizome(el._l.href)) vorschau.append(bildEl(el._l));   // Vorschau-Bild beim Hover: nur Rhizome-Links
+      const t = document.createElement('div');
+      t.textContent = el.dataset.text;
+      vorschau.append(t);
+      vorschau.style.display = 'block';
+    });
+    el.addEventListener('pointerleave', () => {
+      vorschau.style.display = 'none';
+    });
+  });
+  document.addEventListener('pointermove', e => {
+    vorschau.style.transform = `translate(${e.clientX + 18}px, ${e.clientY + 18}px)`;
+  });
+
+
+
+  // ---------- Bilder: Hover, Klick und Pop-ups im Hintergrund ----------
+  // Pro Link ein Bild: Datei  images/<name>.jpg  (name steht im Eintrag in LINKS).
+  // Fehlt die Datei, erscheint ein grauer Platzhalter mit dem Dateinamen.
+  // Anderes Bild oder anderes Format: im Eintrag  bild: 'images/mein-bild.png'  setzen.
+  // Pro Link eine eigene Pfadform für die Fahrten im Hintergrund:  aktion: 'gerade' | 'bogen' | 'welle' | 'schleife' | 'zickzack'
+  const BILD_ENDUNG   = '.jpg';
+  const POP_INTERVALL = [2500, 6000];   // Millisekunden zwischen zwei Fahrten (von, bis)
+  const POP_MAX       = 2;              // so viele Pfad-Fahrten gleichzeitig
+  const KLICK_ANZAHL  = 4;              // Bilder pro Klick
+  const KLICK_DAUER   = 5000;           // Millisekunden, bis die Klick-Bilder verschwinden
+
+  const bildLinks = LINKS.filter(l => l.name && !istRhizome(l.href));   // zufällige Pfad-Fahrten nur für Nicht-Rhizome-Links
+  const bildSrc = l => l.bild || `images/${l.name}${BILD_ENDUNG}`;
+  const platzhalter = name => 'data:image/svg+xml;utf8,' + encodeURIComponent(
+    `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300"><rect width="400" height="300" fill="#e6e6e6"/>` +
+    `<path d="M0 0L400 300M400 0L0 300" stroke="#151515" stroke-width="2"/>` +
+    `<rect x="40" y="123" width="320" height="54" fill="#fff"/>` +
+    `<text x="200" y="158" font-family="monospace" font-size="22" font-weight="800" text-anchor="middle" fill="#151515">images/${name}${BILD_ENDUNG}</text></svg>`);
+
+  function bildEl(l) {
+    const im = document.createElement('img');
+    im.alt = '';
+    im.onerror = () => { im.onerror = null; im.src = platzhalter(l.name); };
+    im.src = bildSrc(l);
+    return im;
+  }
+  function ladeBild(l, fertig) {
+    const im = new Image();
+    im.onload = () => fertig(im);
+    im.onerror = () => { im.onerror = null; im.src = platzhalter(l.name); };
+    im.src = bildSrc(l);
+  }
+
+  // Klick: Bilder des Kunstwerks erscheinen rund um den Cursor und verschwinden wieder
+  function stempel(l, x, y) {
+    for (let i = 0; i < KLICK_ANZAHL; i++) {
+      const im = bildEl(l);
+      im.className = 'stempel';
+      im.style.setProperty('--rot', zufall(-9, 9).toFixed(1) + 'deg');
+      im.style.left = (x + zufall(-130, 130) - 80) + 'px';
+      im.style.top  = (y + zufall(-110, 110) - 60) + 'px';
+      im.style.animationDelay = (i * 70) + 'ms';
+      document.body.append(im);
+      setTimeout(() => { im.style.opacity = '0'; }, KLICK_DAUER - 800);
+      setTimeout(() => im.remove(), KLICK_DAUER);
+    }
+  }
+
+  // Hintergrund: ein Fenster mit dem Bild fährt entlang eines Pfades und lässt eine Spur aus Kopien zurück.
+  // Pfadform pro Link:  aktion: 'gerade' | 'bogen' | 'welle' | 'schleife' | 'zickzack'
+  let popAktiv = 0;
+  let aktiveFahrt = null;   // es läuft immer nur eine Pfad-Fahrt
+  const PFAD_DAUER = 2600;     // Millisekunden pro Fahrt
+  const PFAD_ABSTAND = 11;     // Pixel zwischen zwei Kopien (kleiner = dichtere Spur)
+
+  function pfadForm(art, W, H) {
+    const w = window.innerWidth, h = window.innerHeight;
+    const P = (x, y) => ({ x, y });
+    const lerp = (a, b, t) => a + (b - a) * t;
+    const rand = (a, b) => zufall(a, b);
+    // Start und Ende: gegenüberliegende Seiten, zufällig gedreht
+    const links = echt() < 0.5;
+    const A = P(links ? -W * 0.3 : w + W * 0.3 - W, rand(h * 0.1, h * 0.9));
+    const B = P(links ? w - W * 0.7 : -W * 0.3, rand(h * 0.1, h * 0.9));
+    switch (art) {
+      case 'gerade':
+        return t => P(lerp(A.x, B.x, t), lerp(A.y, B.y, t));
+      case 'bogen': {                                   // geschwungener Bogen
+        const C = P((A.x + B.x) / 2 + rand(-w * 0.1, w * 0.1), (A.y + B.y) / 2 + (echt() < 0.5 ? -1 : 1) * rand(h * 0.35, h * 0.6));
+        return t => P((1 - t) ** 2 * A.x + 2 * (1 - t) * t * C.x + t * t * B.x,
+                      (1 - t) ** 2 * A.y + 2 * (1 - t) * t * C.y + t * t * B.y);
+      }
+      case 'welle': {                                   // Sinuswelle
+        const amp = rand(h * 0.12, h * 0.22), n = rand(1.2, 2.2);
+        return t => P(lerp(A.x, B.x, t), lerp(A.y, B.y, t) + Math.sin(t * Math.PI * 2 * n) * amp);
+      }
+      case 'schleife': {                                // Kreisbogen, fast eine Runde
+        const r = Math.min(w, h) * rand(0.22, 0.32), cx = rand(w * 0.3, w * 0.7), cy = rand(h * 0.35, h * 0.65);
+        const a0 = rand(0, Math.PI * 2), dir = echt() < 0.5 ? 1 : -1;
+        return t => P(cx + Math.cos(a0 + dir * t * Math.PI * 1.5) * r * 1.3 - W / 2,
+                      cy + Math.sin(a0 + dir * t * Math.PI * 1.5) * r - H / 2);
+      }
+      case 'zickzack': {                                // gerade Stücke mit scharfen Knicken
+        const pts = [A, P(lerp(A.x, B.x, 0.33), rand(h * 0.05, h * 0.5)), P(lerp(A.x, B.x, 0.66), rand(h * 0.5, h * 0.9)), B];
+        return t => {
+          const s = Math.min(t * 3, 2.9999), i = Math.floor(s), f = s - i;
+          return P(lerp(pts[i].x, pts[i + 1].x, f), lerp(pts[i].y, pts[i + 1].y, f));
+        };
+      }
+    }
+    return t => P(lerp(A.x, B.x, t), lerp(A.y, B.y, t));
+  }
+
+  function pfadFahrt(l) {
+    ladeBild(l, im => {
+      // Nur ein Pfad zur Zeit: die laufende Fahrt verschwindet sofort, die neue beginnt
+      if (aktiveFahrt) aktiveFahrt.stop();
+
+      const B = 200;
+      const H = B * im.naturalHeight / im.naturalWidth;
+      const pos = pfadForm(l.aktion, B, H);
+
+      // ein Fenster als Vorlage, das vervielfacht wird
+      const vorlage = document.createElement('div');
+      vorlage.className = 'pop-fenster';
+      vorlage.style.width = B + 'px';
+      vorlage.append(bildEl(l));   // nur das Bild, ohne Titelleiste
+
+      const spur = document.createElement('div');
+      spur.className = 'pfad';
+      document.body.append(spur);
+      popAktiv++;
+
+      const timer = [];
+      const fahrt = { link: l, gestoppt: false };
+      fahrt.stop = () => {
+        if (fahrt.gestoppt) return;
+        fahrt.gestoppt = true;
+        timer.forEach(clearTimeout);
+        spur.style.transition = 'opacity 0.15s linear';
+        spur.style.opacity = '0';
+        setTimeout(() => spur.remove(), 200);
+        popAktiv = Math.max(0, popAktiv - 1);
+        if (aktiveFahrt === fahrt) aktiveFahrt = null;
+      };
+      aktiveFahrt = fahrt;
+
+      const kopien = [];
+      let letzte = null;
+      const start = performance.now();
+      (function schritt(jetzt) {
+        if (fahrt.gestoppt) return;
+        const t = Math.min((jetzt - start) / PFAD_DAUER, 1);
+        const e = t < 0.5 ? 2 * t * t : 1 - 2 * (1 - t) * (1 - t);   // langsam – schnell – langsam
+        const p = pos(e);
+        if (!letzte || Math.hypot(p.x - letzte.x, p.y - letzte.y) >= PFAD_ABSTAND || t === 1) {
+          const k = vorlage.cloneNode(true);
+          k.style.left = p.x + 'px';
+          k.style.top = p.y + 'px';
+          spur.append(k);
+          kopien.push(k);
+          letzte = p;
+        }
+        if (t < 1) { requestAnimationFrame(schritt); return; }
+        // Spur bleibt kurz stehen und blendet dann von hinten nach vorn aus
+        kopien.forEach((k, i) => timer.push(setTimeout(() => { k.style.opacity = '0'; }, 1200 + i * 16)));
+        timer.push(setTimeout(() => {
+          spur.remove(); popAktiv = Math.max(0, popAktiv - 1);
+          fahrt.gestoppt = true;
+          if (aktiveFahrt === fahrt) aktiveFahrt = null;
+        }, 1200 + kopien.length * 16 + 500));
+      })(start);
+    });
+  }
+
+  function popNaechster() {
+    setTimeout(() => {
+      if (!document.hidden && popAktiv < POP_MAX && bildLinks.length) {
+        const l = bildLinks[Math.floor(echt() * bildLinks.length)];
+        pfadFahrt(l);
+      }
+      popNaechster();
+    }, zufall(POP_INTERVALL[0], POP_INTERVALL[1]));
+  }
+  // Zufällige Fahrten sind ausgeschaltet: Fahrten starten nur per Klick auf einen Link.
+  // Wieder einschalten: die nächste Zeile aktivieren (// am Anfang entfernen).
+  // popNaechster();
+
+</script>
+
+</body>
+</html>

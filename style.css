@@ -1,0 +1,407 @@
+/* Schriften: alle lokal im Ordner "fonts" neben index.html */
+@font-face {
+  font-family: 'Hikarumono';
+  src: url('Fonts/HIKARUMONO-Regular.otf') format('opentype');
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: 'Phosphene';
+  src: url('Fonts/PhospheneFont-Regular.ttf') format('truetype');
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: 'Array-Regular';
+  src: url('Fonts/OTF/Array-Regular.otf') format('opentype');
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+
+/* JetBrains Mono: alle Schnitte */
+@font-face { font-family: 'JetBrains Mono'; src: url('Fonts/JetBrainsMono-Thin.otf') format('opentype');             font-weight: 100; font-style: normal; font-display: swap; }
+@font-face { font-family: 'JetBrains Mono'; src: url('Fonts/JetBrainsMono-ThinItalic.otf') format('opentype');       font-weight: 100; font-style: italic; font-display: swap; }
+@font-face { font-family: 'JetBrains Mono'; src: url('Fonts/JetBrainsMono-ExtraLight.otf') format('opentype');       font-weight: 200; font-style: normal; font-display: swap; }
+@font-face { font-family: 'JetBrains Mono'; src: url('Fonts/JetBrainsMono-ExtraLightItalic.otf') format('opentype'); font-weight: 200; font-style: italic; font-display: swap; }
+@font-face { font-family: 'JetBrains Mono'; src: url('Fonts/JetBrainsMono-Light.otf') format('opentype');            font-weight: 300; font-style: normal; font-display: swap; }
+@font-face { font-family: 'JetBrains Mono'; src: url('Fonts/JetBrainsMono-LightItalic.otf') format('opentype');      font-weight: 300; font-style: italic; font-display: swap; }
+@font-face { font-family: 'JetBrains Mono'; src: url('Fonts/JetBrainsMono-Regular.otf') format('opentype');          font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'JetBrains Mono'; src: url('Fonts/JetBrainsMono-Italic.otf') format('opentype');           font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: 'JetBrains Mono'; src: url('Fonts/JetBrainsMono-Medium.otf') format('opentype');           font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: 'JetBrains Mono'; src: url('Fonts/JetBrainsMono-MediumItalic.otf') format('opentype');     font-weight: 500; font-style: italic; font-display: swap; }
+@font-face { font-family: 'JetBrains Mono'; src: url('Fonts/JetBrainsMono-SemiBold.otf') format('opentype');         font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: 'JetBrains Mono'; src: url('Fonts/JetBrainsMono-SemiBoldItalic.otf') format('opentype');   font-weight: 600; font-style: italic; font-display: swap; }
+@font-face { font-family: 'JetBrains Mono'; src: url('Fonts/JetBrainsMono-SemiBold.otf') format('opentype');             font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: 'JetBrains Mono'; src: url('Fonts/JetBrainsMono-BoldItalic.otf') format('opentype');       font-weight: 700; font-style: italic; font-display: swap; }
+@font-face { font-family: 'JetBrains Mono'; src: url('Fonts/JetBrainsMono-ExtraBold.otf') format('opentype');        font-weight: 800; font-style: normal; font-display: swap; }
+@font-face { font-family: 'JetBrains Mono'; src: url('Fonts/JetBrainsMono-ExtraBoldItalic.otf') format('opentype');  font-weight: 800; font-style: italic; font-display: swap; }
+
+
+:root {
+  --tinte: #151515;
+  --gruen: #6cff2a;      /* Farbe aller Rhizome-Links */
+  --pink: #ff2bd6;       /* Farbe aller anderen Links */
+  --schraeg: 0;          /* 0 = alles gerade, 1 = leicht schräg wie vorher */
+}
+
+html, body {
+  margin: 0;
+  background: #e6e4dc;
+  color: var(--tinte);
+  overflow-x: hidden;
+}
+
+/* ---------- NET / ART: grosse gepunktete Wörter (Hikarumono), liegen im Hintergrund und folgen beim Scrollen ----------
+   NET waagrecht oben rechts, ART von oben nach unten links. Nicht klickbar, darum schwarz. */
+body { position: relative; }
+#gross {
+  position: fixed;              /* bleibt im Fenster stehen: folgt dir beim Scrollen */
+  top: 0; left: 0; width: 100%; height: 100vh;
+  z-index: 1;                   /* hinter dem Inhalt (z-index 2), über den grauen Füllfeldern */
+  pointer-events: none;
+  user-select: none;
+  overflow: hidden;
+}
+#gross .net {
+  position: absolute;
+  left: 50vw; top: 3vw;
+  font-size: 22vw; line-height: 0.9;
+  color: var(--tinte);
+  mix-blend-mode: multiply;
+}
+#gross .punkt {
+  position: absolute;
+  right: 3vw; bottom: 2vw;
+  font-size: 16vw; line-height: 0.85;
+  text-align: right;
+  color: var(--tinte);
+  mix-blend-mode: multiply;
+}
+/* Liste aller verwendeten Schriften, jede in ihrer Schrift; bleibt unten links im Fenster */
+/* oben auf allem, damit sie lesbar bleibt */
+.schriften {
+  position: fixed;
+  left: 1.5vw; bottom: 1.5vw;
+  z-index: 5;
+  pointer-events: none;
+  padding: 0;                    /* kein weisser Kasten mehr: Bilder bleiben sichtbar */
+  mix-blend-mode: difference;    /* bleibt auf hellem und dunklem Grund lesbar */
+  display: flex; flex-direction: column;
+  font-size: 1.3vw; line-height: 1.35;
+  color: #fff;
+}
+#gross .art {
+  position: absolute;
+  left: 1.5vw; top: 14vw;
+  font-size: 19vw; line-height: 0.9;
+  color: var(--tinte);
+  writing-mode: vertical-rl;
+  mix-blend-mode: multiply;
+}
+
+/* ---------- Das Feld: vier Bänder untereinander ----------
+   Innerhalb eines Bandes ist alles in vw gesetzt und skaliert wie ein Plakat. */
+#feld {
+  position: relative;
+  width: 100%;
+  z-index: 1;
+}
+
+.band {
+  position: relative;
+  width: 100%;
+}
+#band-1 { height: 44vw; }
+#band-3 { height: 64vw; }
+#band-4 { height: 32vw; }
+
+/* kleine Beschriftung der Bänder, wie ein Code-Kommentar */
+.etikett {
+  position: absolute;
+  left: 2vw;
+  top: 0.8vw;
+  font-size: 0.8vw;
+  color: var(--tinte);
+  z-index: 1;
+}
+
+/* ---------- Raster: alle Rhizome-Links ---------- */
+#raster-band { box-sizing: border-box; padding: 3.4vw 2vw 3vw; height: 16vw; }   /* 16 = Vielfaches von 4: alle Bänder starten auf dem Raster */
+#raster { position: relative; }
+
+/* Dichtes Feld: liegt über NET/ART, unter dem Inhalt, über die ganze Seitenhöhe */
+#dichte { position: absolute; top: 0; left: 0; width: 100%; bottom: 0; overflow: hidden; }   /* ohne z-index: Füllfelder liegen unter NET/ART, Rhizome-Felder darüber */
+#feld { z-index: 2; pointer-events: none; }
+#feld .blk, #feld .band a, #feld .etikett { pointer-events: auto; }
+
+/* Dichtes Feld: viele Rechtecke, alle wie eine Karte aneinander */
+.zelle {
+  position: absolute;
+  box-sizing: border-box;
+  overflow: hidden;
+  font-size: 0.72vw;
+  line-height: 1.05;
+  word-break: break-all;
+  color: var(--tinte);
+}
+.z-text    { font-weight: 400; }
+.z-schwarz { font-weight: 800; }          /* keine Box mehr: Boxen nur für Rhizome-Links */
+.z-grau    { font-weight: 300; color: #7a7a7a; }   /* festes Grau statt Durchsichtigkeit: keine blassen Flächen */
+.z-umriss  { font-style: italic; }
+.z-label   { font-size: 2.6vw; line-height: 1; padding: 0.3vw; word-break: normal; }
+
+/* Rhizome: immer grün, immer gleiche Schrift (hier ändern, gilt für alle) */
+.zelle-rz { background: var(--gruen); padding: 0.3vw 0.4vw; overflow: visible; z-index: 2; }
+.rz-nr, a.rhizome {
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 800;
+  font-size: 0.8vw;
+  line-height: 1.35;
+}
+.rz-nr { display: block; margin-bottom: 0.3vw; border-bottom: 0.12vw solid var(--tinte); }
+a.rhizome { color: var(--tinte); text-decoration: underline; text-underline-offset: 0.15em; overflow-wrap: anywhere; }
+a.rhizome:hover { background: var(--tinte); color: var(--gruen); }
+
+.flaechen-lage { position: absolute; inset: 0; }
+.flaeche { position: absolute; display: block; }
+.zelle.auf-dunkel { color: #fff6e0; }
+/* Aussparung: heller Grund, wo Text auf einer Kante zwischen hell und dunkel liegt */
+.blk.aussparung, .zelle.aussparung { background: #f4f1e8; color: var(--tinte); box-shadow: 0 0 0 0.35vw #f4f1e8; }
+.blk.auf-dunkel { color: #fff6e0; }
+.blk {
+  position: absolute;
+  left: calc(var(--x) * 1vw);
+  top: calc(var(--y) * 1vw);
+  width: calc(var(--w, 40) * 1vw);
+  transform:
+    translate(var(--jx, 0), var(--jy, 0))
+    rotate(calc((var(--r, 0) * 1deg + var(--jr, 0deg)) * var(--schraeg)));
+  transform-origin: left top;
+  overflow-wrap: anywhere;
+  z-index: 1;
+}
+
+/* Code-Fragmente im Layout */
+.pre { white-space: pre; overflow-wrap: normal; }
+.hl  { background: var(--gruen); }   /* grüner Marker auf dem Wort rhizome im Code-Fragment */
+.xl-code { font-size: 4.6vw; line-height: 1.1; letter-spacing: -0.02em; }
+
+/* Schriften und ihre Varianten */
+.f-hika    { font-family: 'Hikarumono', monospace; }
+.f-hika-o  { font-family: 'Hikarumono', monospace;
+             -webkit-text-stroke: 0.04em currentColor; }
+.f-phos    { font-family: 'Phosphene', monospace; }
+.f-phos-w  { font-family: 'Phosphene', monospace; letter-spacing: 0.15em; }
+.f-array   { font-family: 'Array-Regular', 'Helvetica Neue', Arial, sans-serif; }
+.f-array-o { font-family: 'Array-Regular', 'Helvetica Neue', Arial, sans-serif;
+             color: transparent; -webkit-text-stroke: 0.03em var(--tinte); }
+
+/* JetBrains Mono: Gewicht und Neigung */
+.f-jb-t   { font-family: 'JetBrains Mono', monospace; font-weight: 100; }
+.f-jb-l   { font-family: 'JetBrains Mono', monospace; font-weight: 300; }
+.f-jb-i   { font-family: 'JetBrains Mono', monospace; font-weight: 400; font-style: italic; }
+.f-jb-m   { font-family: 'JetBrains Mono', monospace; font-weight: 500; }
+.f-jb-b   { font-family: 'JetBrains Mono', monospace; font-weight: 700; }
+.f-jb-xb  { font-family: 'JetBrains Mono', monospace; font-weight: 800; }
+.f-jb-xbi { font-family: 'JetBrains Mono', monospace; font-weight: 800; font-style: italic; }
+
+/* Grössen */
+.s-xs { font-size: 0.75vw; line-height: 1.6; }
+.s-m  { font-size: 1.75vw; line-height: 1.6; }
+.s-l  { font-size: 2.8vw;  line-height: 1.55; }
+.xl   { font-size: 12vw;   line-height: 1; letter-spacing: -0.03em; }
+
+.grau { color: var(--tinte); }
+
+/* Binärcode und Links */
+.bin { color: inherit; }
+
+a.bin,
+a.plain {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+a.plain { font-size: 1.9vw; }
+
+/* Regel: Nicht klickbar = schwarz. Klickbar = Farbe + Unterstreichung.
+   Rhizome-Links: grün. Alle anderen Links: pink. */
+a.bin:not(.rhizome) { background: var(--pink); color: var(--tinte); text-decoration: underline; text-decoration-color: var(--tinte); }
+
+a:hover {
+  background: var(--tinte);
+  color: #fff;
+}
+
+/* Klartext-Vorschau neben der Maus */
+#vorschau {
+  position: fixed;
+  left: 0;
+  top: 0;
+  display: none;
+  max-width: 280px;
+  padding: 0;
+  background: none;                /* kein dunkler Rahmen um das Bild */
+  color: var(--tinte);
+  font: 400 14px/1.4 'JetBrains Mono', monospace;
+  pointer-events: none;
+  z-index: 12;
+}
+
+/* Bilder der Kunstwerke: Hover-Vorschau, Klick-Bilder, Pop-ups im Hintergrund */
+#vorschau img { display: block; width: 200px; height: auto; margin-bottom: 0; border: 1px solid var(--tinte); box-sizing: border-box; }
+#vorschau div { display: inline-block; margin-top: 0; padding: 1px 6px; background: #CFFF04; color: var(--tinte); }   /* Klartext als flaches Label */
+
+.stempel {
+  position: fixed;
+  width: 200px;
+  border: 1px solid var(--tinte); box-sizing: border-box;   /* ganz dünner Rand */
+  pointer-events: none;
+  z-index: 11;
+  transition: opacity 0.8s linear;
+  animation: pop-ein 0.35s steps(5) both;
+}
+/* Pfad-Fahrt im Hintergrund: Spur aus Fenster-Kopien */
+.pfad { position: fixed; inset: 0; z-index: 3;   /* über Text und Aussparungen, damit die Bilder sichtbar sind */ pointer-events: none; overflow: hidden; }
+.pfad .pop-fenster { position: absolute; transition: opacity 0.4s linear; }
+.pop-fenster img { display: block; width: 100%; height: auto; }
+.pop-fenster { background: none; border: 1px solid var(--tinte); box-sizing: border-box; }   /* ganz dünner Rand */
+.pop-fenster .leiste {
+  display: flex; justify-content: space-between; align-items: center;
+  height: 24px; padding: 0 8px; box-sizing: border-box;
+  background: var(--tinte); color: #fff;
+  font: 400 12px/1 'JetBrains Mono', monospace;
+}
+@keyframes pop-ein {
+  0%   { transform: scale(0.15) rotate(var(--rot, 0deg)); }
+  70%  { transform: scale(1.06) rotate(var(--rot, 0deg)); }
+  100% { transform: scale(1) rotate(var(--rot, 0deg)); }
+}
+/* Mauszeiger-Spur: Pixel-Pfeile, die hinter der Maus ausblenden */
+.spur {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 24px;
+  height: 38px;
+  pointer-events: none;
+  z-index: 20;
+  opacity: 1;
+  transition: opacity 0.9s linear;
+  background: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 19' shape-rendering='crispEdges'%3E%3Cpolygon points='0.5,0.5 0.5,16 4,12.5 6.8,18.5 9.2,17.4 6.6,11.6 11.2,11.6' fill='%23f4fff4' stroke='%23111' stroke-width='1'/%3E%3C/svg%3E") no-repeat;
+  background-size: contain;
+  image-rendering: pixelated;
+}
+
+/* Hochkant (Handy): Bänder werden zu einer Liste, Schrift grösser, Raster mit 2 Spalten */
+@media (max-aspect-ratio: 3/4) {
+  #gross .net { font-size: 26vw; left: 40vw; }
+  #gross .art { font-size: 22vw; }
+  #gross .punkt { font-size: 28vw; }
+  .schriften { font-size: 3vw; }
+  .band { height: auto !important; padding-bottom: 4vw; }
+  .blk {
+    position: relative;
+    left: auto; top: auto;
+    width: auto;
+    margin: 0 4vw 4vw;
+    transform: none;
+  }
+  .pre { white-space: pre-wrap; }
+  .etikett { position: static; display: block; margin: 3vw 4vw; font-size: 2.6vw; }
+  #raster-band { padding: 0 3vw 4vw; }
+  #raster { display: flex; flex-direction: column; gap: 2vw; }
+  #raster-band { height: auto; }
+  #dichte { display: none; }
+  #feld { pointer-events: auto; }
+  .zelle { position: relative; }
+  .rz-nr, a.rhizome { font-size: 2.2vw; }
+  .s-xs { font-size: 1.9vw; }
+  .s-m  { font-size: 3vw; }
+  .s-l  { font-size: 4.6vw; }
+  .xl-code { font-size: 5.4vw; }
+}
+
+/* Titel NET/ART: Luft und Lesbarkeit */
+.blk, .zelle { transition: opacity 0.35s; }
+.blk.luft, .zelle.luft { opacity: 0.4; }
+#gross .net, #gross .art, #gross .punkt { transition: color 0.3s; }
+#gross .hell { color: #f4f1e8; mix-blend-mode: normal; }
+
+/* In der Mitte der Seite steht der Titel vorne */
+.titel-mitte #gross { z-index: 4; }
+
+/* Code-Felder, die aus dem Hintergrund nach vorne treten */
+.zelle.vorn { z-index: 4; pointer-events: none; font-size: 1.15vw; font-weight: 800; line-height: 1.1;
+  text-shadow: 0 0 0.25vw #f4f1e8, 0 0 0.25vw #f4f1e8; }
+.zelle.vorn.auf-dunkel { text-shadow: none; }
+
+/* Titel, Untertitel und Hinweiszeile liegen immer ueber den anderen Bloecken */
+.blk.fest { z-index: 2; }
+
+/* Raster direkt im Hintergrund: liegt ueber den Farbflaechen, unter dem Text */
+.flaechen-lage::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(21, 21, 21, 0.18) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(21, 21, 21, 0.18) 1px, transparent 1px);
+  background-size: 4vw 4vw;   /* Rasterweite: kleiner = dichter */
+}
+
+/* Modus-Schalter: kleiner, zurueckhaltender Block oben rechts */
+#modus {
+  position: fixed; top: 0.9vw; right: 1.2vw; z-index: 30;
+  display: flex; align-items: center; gap: 0.8vw;
+  font: 300 max(11px, 0.85vw)/1 'JetBrains Mono', monospace;
+  background: #f4f1e8; border: 1px solid var(--tinte);
+  padding: 0.3vw 0.7vw; opacity: 0.8;
+}
+#modus:hover { opacity: 1; }
+#modus a { color: var(--tinte); text-decoration: none; cursor: pointer; }
+#modus a:hover { background: #CFFF04; }
+#modus .zufall { margin-left: 0.3vw; color: #777; }
+
+/* Info und Impressum: nicht pink, helles Etikett mit duenner Kontur */
+a.bin.intern:not(.rhizome) {
+  background: #f4f1e8; color: var(--tinte);
+  outline: 1px solid var(--tinte); outline-offset: 0;
+  text-decoration: underline; text-decoration-color: var(--tinte);
+}
+a.bin.intern:not(.rhizome):hover { background: var(--tinte); color: #f4f1e8; }
+
+/* Pinke Werk-Links: alle gleich gross, als Rechteck, mit kleinem "click"-Etikett */
+.s-w { font-size: 1.1vw; line-height: 1.5; }
+.blk.werk a.bin, .blk a.bin.intern { display: block; position: relative; }
+.blk.werk a.bin::after, .blk a.bin.intern::after {
+  content: 'click \2197';
+  position: absolute; right: 0; bottom: 100%;
+  font: 400 max(9px, 0.7vw)/1 'JetBrains Mono', monospace; letter-spacing: 0;
+  background: var(--tinte); color: #f4f1e8; padding: 0.2vw 0.5vw;
+  text-decoration: none; white-space: nowrap;
+}
+/* Rhizome-Boxen: Pfeil rechts in der Titelzeile; liegen ueber allen Textbloecken, damit der Titel lesbar bleibt */
+.zelle-rz { z-index: 3; }
+.zelle-rz .rz-nr::after { content: 'click \2197'; float: right; font-weight: 400; letter-spacing: 0; }
+
+/* Titel, Untertitel und Hinweiszeile haben eigenen hellen Grund: Schrift bleibt immer dunkel */
+.blk.fest, .blk.fest.auf-dunkel { color: var(--tinte); }
+
+/* Alles auf dem Raster (4vw): Code-Zeilen, pinke Links und Felder haben ganze Rasterhöhen */
+.xl-code { font-size: 3.6vw; line-height: 4vw; }
+.s-w { line-height: 1.6vw; }
+.blk.werk a.bin { height: 8vw; }          /* 5 Zeilen x 1.6vw = 2 Rasterfelder */
+.zelle { padding: 0.25vw; }
+.zelle-rz { overflow: hidden; }
+
+/* Modus 8 (mono): nur Schwarz und Weiss. Links: pink = schwarze Box, gruen = weisse Box mit Kontur */
+body.mono { --pink: #151515; --gruen: #f4f1e8; }
+body.mono a.bin:not(.rhizome) { color: #f4f1e8; text-decoration-color: #f4f1e8; }
+body.mono .blk.werk a.bin::after, body.mono .blk a.bin.intern::after { background: #f4f1e8; color: var(--tinte); outline: 1px solid var(--tinte); }
+body.mono a.bin.intern:not(.rhizome) { background: #f4f1e8; color: var(--tinte); }
+body.mono .zelle-rz { outline: 1px solid var(--tinte); }
+body.mono .hl { background: var(--tinte); color: #f4f1e8; }
+body.mono #vorschau div, body.mono #modus a:hover { background: #f4f1e8; border: 1px solid var(--tinte); }
+
+/* Weniger Transparenz: Texte, die dem Titel ausweichen, verblassen nur noch als Schrift. Ihr heller Grund fällt weg, sonst entstehen blasse Kästen. */
+.blk.luft.aussparung, .zelle.luft.aussparung { background: transparent; box-shadow: none; }
+.zelle.z-grau.auf-dunkel { color: #cfc9bb; }
