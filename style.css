@@ -405,3 +405,4 @@ body.mono #vorschau div, body.mono #modus a:hover { background: #f4f1e8; border:
 /* Weniger Transparenz: Texte, die dem Titel ausweichen, verblassen nur noch als Schrift. Ihr heller Grund fällt weg, sonst entstehen blasse Kästen. */
 .blk.luft.aussparung, .zelle.luft.aussparung { background: transparent; box-shadow: none; }
 .zelle.z-grau.auf-dunkel { color: #cfc9bb; }
+

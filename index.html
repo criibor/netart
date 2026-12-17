@@ -289,6 +289,8 @@
     // Rhizome-Links: beim Klick Bilder am Cursor.
     // Alle anderen Links: beim Hover startet die Fahrt auf dem Pfad (nicht beim Klick).
     if (l.name && istRhizome(l.href)) a.addEventListener('click', e => stempel(l, e.clientX, e.clientY));
+    // Grüner Link: der Pfad vom pinken Link verschwindet, sonst gäbe es Pfadbild und Vorschaubild gleichzeitig
+    if (l.name && istRhizome(l.href)) a.addEventListener('pointerenter', () => pfadStopp());
     if (l.name && !istRhizome(l.href)) {
       a.addEventListener('pointerenter', () => {
         if (aktiveFahrt && aktiveFahrt.link === l) return;   // derselbe Link: Fahrt läuft schon
@@ -800,6 +802,8 @@
   // Pfadform pro Link:  aktion: 'gerade' | 'bogen' | 'welle' | 'schleife' | 'zickzack'
   let popAktiv = 0;
   let aktiveFahrt = null;   // es läuft immer nur eine Pfad-Fahrt
+  let fahrtNr = 0;          // zählt Fahrten, damit ein noch ladender Pfad nach dem Stopp nicht mehr startet
+  function pfadStopp() { fahrtNr++; if (aktiveFahrt) aktiveFahrt.stop(); }
   const PFAD_DAUER = 2600;     // Millisekunden pro Fahrt
   const PFAD_ABSTAND = 11;     // Pixel zwischen zwei Kopien (kleiner = dichtere Spur)
 
@@ -842,7 +846,9 @@
   }
 
   function pfadFahrt(l) {
+    const nr = ++fahrtNr;
     ladeBild(l, im => {
+      if (nr !== fahrtNr) return;   // inzwischen gestoppt oder durch neuere Fahrt ersetzt
       // Nur ein Pfad zur Zeit: die laufende Fahrt verschwindet sofort, die neue beginnt
       if (aktiveFahrt) aktiveFahrt.stop();
 
