@@ -806,6 +806,7 @@
   function pfadStopp() { fahrtNr++; if (aktiveFahrt) aktiveFahrt.stop(); }
   // Sobald die Maus irgendwo auf eine grüne Box kommt (Kopfzeile, Code, Rand), verschwindet der Pfad sofort
   document.addEventListener('pointerover', e => { if (e.target.closest && e.target.closest('.zelle-rz')) pfadStopp(); });
+  const PFAD_STAND = 1200;     // Millisekunden, die die Spur nach der Fahrt stehen bleibt, dann ist sie weg
   const PFAD_DAUER = 2600;     // Millisekunden pro Fahrt
   const PFAD_ABSTAND = 11;     // Pixel zwischen zwei Kopien (kleiner = dichtere Spur)
 
@@ -898,13 +899,12 @@
           letzte = p;
         }
         if (t < 1) { requestAnimationFrame(schritt); return; }
-        // Spur bleibt kurz stehen und blendet dann von hinten nach vorn aus
-        kopien.forEach((k, i) => timer.push(setTimeout(() => { k.style.opacity = '0'; }, 1200 + i * 16)));
+        // Spur bleibt kurz stehen und verschwindet dann auf einmal, ohne Ausblenden (Standzeit: PFAD_STAND)
         timer.push(setTimeout(() => {
           spur.remove(); popAktiv = Math.max(0, popAktiv - 1);
           fahrt.gestoppt = true;
           if (aktiveFahrt === fahrt) aktiveFahrt = null;
-        }, 1200 + kopien.length * 16 + 500));
+        }, PFAD_STAND));
       })(start);
     });
   }
