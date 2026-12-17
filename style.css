@@ -330,7 +330,7 @@ a:hover {
 
 /* Code-Felder, die aus dem Hintergrund nach vorne treten */
 .zelle.vorn { z-index: 4; pointer-events: none; font-size: 1.15vw; font-weight: 800; line-height: 1.1;
-  text-shadow: 0 0 0.25vw #f4f1e8, 0 0 0.25vw #f4f1e8; }
+  text-shadow: none; }
 .zelle.vorn.auf-dunkel { text-shadow: none; }
 
 /* Titel, Untertitel und Hinweiszeile liegen immer ueber den anderen Bloecken */
