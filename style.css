@@ -348,18 +348,8 @@ a:hover {
   background-size: 4vw 4vw;   /* Rasterweite: kleiner = dichter */
 }
 
-/* Modus-Schalter: kleiner, zurueckhaltender Block oben rechts */
-#modus {
-  position: fixed; top: 0.9vw; right: 1.2vw; z-index: 30;
-  display: flex; align-items: center; gap: 0.8vw;
-  font: 300 max(11px, 0.85vw)/1 'JetBrains Mono', monospace;
-  background: #f4f1e8; border: 1px solid var(--tinte);
-  padding: 0.3vw 0.7vw; opacity: 0.8;
-}
-#modus:hover { opacity: 1; }
-#modus a { color: var(--tinte); text-decoration: none; cursor: pointer; }
+/* Ansicht-Leiste oben rechts: Aussehen steckt komplett in index.html (drei einzelne Rahmen), hier nur der Hover */
 #modus a:hover { background: #CFFF04; }
-#modus .zufall { margin-left: 0.3vw; color: #777; }
 
 /* Info und Impressum: nicht pink, helles Etikett mit duenner Kontur */
 a.bin.intern:not(.rhizome) {
@@ -405,4 +395,3 @@ body.mono #vorschau div, body.mono #modus a:hover { background: #f4f1e8; border:
 /* Weniger Transparenz: Texte, die dem Titel ausweichen, verblassen nur noch als Schrift. Ihr heller Grund fällt weg, sonst entstehen blasse Kästen. */
 .blk.luft.aussparung, .zelle.luft.aussparung { background: transparent; box-shadow: none; }
 .zelle.z-grau.auf-dunkel { color: #cfc9bb; }
-

@@ -182,7 +182,7 @@
     const box = document.createElement('div');
     box.id = 'modus';
     // Leiste bleibt immer gleich: drei einzelne Rahmen (Ansichten, random, no color), nie umbrechen
-    box.style.cssText = 'position:fixed;top:12px;right:16px;z-index:2147483000;display:flex;flex-wrap:nowrap;align-items:center;gap:6px;white-space:nowrap;' +
+    box.style.cssText = 'position:fixed;top:12px;right:16px;z-index:2147483000;display:flex;flex-wrap:nowrap;align-items:center;gap:6px;white-space:nowrap;background:none;border:0;padding:0;opacity:1;' +
       "font:300 12px/1 'JetBrains Mono',monospace;color:#151515;";
     const rahmen = 'flex:none;display:flex;align-items:center;gap:2px;background:#f4f1e8;border:1px solid #151515;padding:5px 8px;';
     const link = (href, text, titel, aktiv) => '<a href="' + href + '" title="' + titel + '"' + (aktiv ? ' aria-current="true"' : '') +
