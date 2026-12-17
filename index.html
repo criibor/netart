@@ -181,12 +181,15 @@
     const box = document.createElement('div');
     box.id = 'modus';
     box.style.cssText = 'position:fixed;top:12px;right:16px;z-index:2147483000;display:flex;align-items:center;gap:2px;' +
-      "font:300 12px/1 'JetBrains Mono',monospace;background:#f4f1e8;color:#151515;border:1px solid #151515;padding:5px 10px;opacity:.85;";
-    const link = (href, text, titel, aktiv) => '<a href="' + href + '" title="' + titel + '" style="color:#151515;text-decoration:none;cursor:pointer;padding:3px 4px;' +
-      (aktiv ? 'background:#151515;color:#f4f1e8;' : '') + '">' + text + '</a>';
-    let html = '';
-    for (let i = 1; i <= MODI; i++) html += link('?mode=' + i, String(i).padStart(2, '0'), PROFILE[i - 1].name, i === MODUS);
-    box.innerHTML = html + '<span style="margin-left:6px;opacity:.5">|</span>' + link(location.pathname, 'random', 'random mode', false);
+      "font:300 12px/1 'JetBrains Mono',monospace;background:#f4f1e8;color:#151515;border:1px solid #151515;padding:5px 10px;";
+    const link = (href, text, titel, aktiv) => '<a href="' + href + '" title="' + titel + '"' + (aktiv ? ' aria-current="true"' : '') +
+      ' style="color:#151515;text-decoration:none;cursor:pointer;padding:3px 4px;' +
+      (aktiv ? 'background:#151515;color:#f4f1e8;font-weight:800;text-decoration:underline;text-underline-offset:3px;' : '') + '">' + text + '</a>';
+    box.setAttribute('role', 'navigation');
+    box.setAttribute('aria-label', 'Layout wechseln');
+    let html = '<span style="margin-right:6px">layout</span>';
+    for (let i = 1; i <= MODI; i++) html += link('?mode=' + i, String(i).padStart(2, '0'), 'layout ' + i + ': ' + PROFILE[i - 1].name, i === MODUS);
+    box.innerHTML = html + '<span style="margin-left:6px;opacity:.6" aria-hidden="true">|</span>' + link(location.pathname, 'random', 'random layout', false);
     document.body.append(box);
   }
 
