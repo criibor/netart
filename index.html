@@ -173,7 +173,9 @@
     { name: 'sparse', text: 0.15, felder: 0.20, farbe: 0.8,  creme: 2 },
     { name: 'mono',   text: 0.20, felder: 0.12, farbe: 0.2,  creme: 0, mono: true },   // nur Schwarz und Weiss, ganz minimal
   ];
-  const P = PROFILE[MODUS - 1];
+  const OHNE_FARBE = new URLSearchParams(location.search).get('mono') === '1';   // Button "no color": gleicher Modus, nur Schwarz-Weiss
+  const P = Object.assign({}, PROFILE[MODUS - 1]);
+  if (OHNE_FARBE) { P.mono = true; P.farbe = Math.min(P.farbe, 0.5); P.creme = 0; }
   document.body.classList.toggle('mono', !!P.mono);   // Schwarz-Weiss-Modus: Farben kommen aus style.css (body.mono)
 
   // Modus-Schalter oben rechts: zurueck, Nummer, weiter, Zufall (Aussehen steckt direkt hier, ohne style.css)
@@ -182,14 +184,20 @@
     box.id = 'modus';
     box.style.cssText = 'position:fixed;top:12px;right:16px;z-index:2147483000;display:flex;align-items:center;gap:2px;' +
       "font:300 12px/1 'JetBrains Mono',monospace;background:#f4f1e8;color:#151515;border:1px solid #151515;padding:5px 10px;";
+    const mq = OHNE_FARBE ? '&mono=1' : '';
     const link = (href, text, titel, aktiv) => '<a href="' + href + '" title="' + titel + '"' + (aktiv ? ' aria-current="true"' : '') +
       ' style="color:#151515;text-decoration:none;cursor:pointer;padding:3px 4px;' +
       (aktiv ? 'background:#151515;color:#f4f1e8;font-weight:800;text-decoration:underline;text-underline-offset:3px;' : '') + '">' + text + '</a>';
     box.setAttribute('role', 'navigation');
-    box.setAttribute('aria-label', 'Layout wechseln');
-    let html = '<span style="margin-right:6px">layout</span>';
-    for (let i = 1; i <= MODI; i++) html += link('?mode=' + i, String(i).padStart(2, '0'), 'layout ' + i + ': ' + PROFILE[i - 1].name, i === MODUS);
-    box.innerHTML = html + '<span style="margin-left:6px;opacity:.6" aria-hidden="true">|</span>' + link(location.pathname, 'random', 'random layout', false);
+    box.setAttribute('aria-label', 'Ansicht wechseln');
+    let html = '<span style="margin-right:6px">change view</span>';
+    for (let i = 1; i <= MODI; i++) html += link('?mode=' + i + mq, String(i).padStart(2, '0'), 'view ' + i + ': ' + PROFILE[i - 1].name, i === MODUS);
+    const sw = !!P.mono;   // Schwarz-Weiss ist an (Modus 8 ist immer schwarz-weiss)
+    const swHref = OHNE_FARBE ? '?mode=' + MODUS : (sw ? '?mode=' + MODUS : '?mode=' + MODUS + '&mono=1');   // an: ausschalten, aus: einschalten (Modus 8 ist immer s/w)
+    box.innerHTML = html + '<span style="margin-left:6px;opacity:.6" aria-hidden="true">|</span>' +
+      link(location.pathname + (OHNE_FARBE ? '?mono=1' : ''), 'random', 'random view', false) +
+      '<span style="margin-left:6px;opacity:.6" aria-hidden="true">|</span>' +
+      link(swHref, 'no color', sw ? (OHNE_FARBE ? 'colour off (click for colour)' : 'this view is always black and white') : 'show this view without colour', sw);
     document.body.append(box);
   }
 
