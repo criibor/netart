@@ -136,13 +136,13 @@
 
 <script>
   // ---------------------------------------------------------
-  // MODI: 8 feste Layouts. Ohne Angabe wird bei jedem Laden zufaellig einer der 8 gewaehlt.
+  // MODI: 7 feste Layouts. Ohne Angabe wird bei jedem Laden zufaellig eines der 7 gewaehlt. Schwarz-Weiss ist kein eigener Modus, sondern der Button "no color".
   // Fest: index.html?mode=3   |   Zufall: index.html
   // Jeder Modus ist ein Startwert (SEEDS). Anderes Layout? Zahl in der Liste austauschen.
   // ---------------------------------------------------------
   const echt = Math.random.bind(Math);                 // echter Zufall (Klick-Animationen, Pop-ups)
   const RASTER = 4;                                    // Rasterweite in vw: ALLES richtet sich danach (gleich wie background-size in style.css)
-  const MODI = 8;
+  const MODI = 7;
   const SEEDS = [101, 202, 303, 404, 505, 606, 707, 808];
   const modusParam = parseInt(new URLSearchParams(location.search).get('mode'), 10);
   const MODUS_FEST = modusParam >= 1 && modusParam <= MODI;
@@ -171,7 +171,6 @@
     { name: 'color',  text: 0.30, felder: 0.30, farbe: 1.8,  creme: 0 },
     { name: 'calm',   text: 0.30, felder: 0.35, farbe: 0.5,  creme: 3 },
     { name: 'sparse', text: 0.15, felder: 0.20, farbe: 0.8,  creme: 2 },
-    { name: 'mono',   text: 0.20, felder: 0.12, farbe: 0.2,  creme: 0, mono: true },   // nur Schwarz und Weiss, ganz minimal
   ];
   const OHNE_FARBE = new URLSearchParams(location.search).get('mono') === '1';   // Button "no color": gleicher Modus, nur Schwarz-Weiss
   const P = Object.assign({}, PROFILE[MODUS - 1]);
@@ -182,22 +181,22 @@
   if (!window.matchMedia('(max-aspect-ratio: 3/4)').matches) {
     const box = document.createElement('div');
     box.id = 'modus';
-    box.style.cssText = 'position:fixed;top:12px;right:16px;z-index:2147483000;display:flex;align-items:center;gap:2px;' +
-      "font:300 12px/1 'JetBrains Mono',monospace;background:#f4f1e8;color:#151515;border:1px solid #151515;padding:5px 10px;";
-    const mq = OHNE_FARBE ? '&mono=1' : '';
+    // Leiste bleibt immer gleich: drei einzelne Rahmen (Ansichten, random, no color), nie umbrechen
+    box.style.cssText = 'position:fixed;top:12px;right:16px;z-index:2147483000;display:flex;flex-wrap:nowrap;align-items:center;gap:6px;white-space:nowrap;' +
+      "font:300 12px/1 'JetBrains Mono',monospace;color:#151515;";
+    const rahmen = 'flex:none;display:flex;align-items:center;gap:2px;background:#f4f1e8;border:1px solid #151515;padding:5px 8px;';
     const link = (href, text, titel, aktiv) => '<a href="' + href + '" title="' + titel + '"' + (aktiv ? ' aria-current="true"' : '') +
       ' style="color:#151515;text-decoration:none;cursor:pointer;padding:3px 4px;' +
       (aktiv ? 'background:#151515;color:#f4f1e8;font-weight:800;text-decoration:underline;text-underline-offset:3px;' : '') + '">' + text + '</a>';
     box.setAttribute('role', 'navigation');
     box.setAttribute('aria-label', 'Ansicht wechseln');
-    let html = '<span style="margin-right:6px">change view</span>';
-    for (let i = 1; i <= MODI; i++) html += link('?mode=' + i + mq, String(i).padStart(2, '0'), 'view ' + i + ': ' + PROFILE[i - 1].name, i === MODUS);
-    const sw = !!P.mono;   // Schwarz-Weiss ist an (Modus 8 ist immer schwarz-weiss)
-    const swHref = OHNE_FARBE ? '?mode=' + MODUS : (sw ? '?mode=' + MODUS : '?mode=' + MODUS + '&mono=1');   // an: ausschalten, aus: einschalten (Modus 8 ist immer s/w)
-    box.innerHTML = html + '<span style="margin-left:6px;opacity:.6" aria-hidden="true">|</span>' +
-      link(location.pathname + (OHNE_FARBE ? '?mono=1' : ''), 'random', 'random view', false) +
-      '<span style="margin-left:6px;opacity:.6" aria-hidden="true">|</span>' +
-      link(swHref, 'no color', sw ? (OHNE_FARBE ? 'colour off (click for colour)' : 'this view is always black and white') : 'show this view without colour', sw);
+    const mq = OHNE_FARBE ? '&mono=1' : '';
+    let ansichten = '<span style="margin-right:6px">change view</span>';
+    for (let i = 1; i <= MODI; i++) ansichten += link('?mode=' + i + mq, String(i).padStart(2, '0'), 'view ' + i + ': ' + PROFILE[i - 1].name, i === MODUS);
+    box.innerHTML =
+      '<div style="' + rahmen + '">' + ansichten + '</div>' +
+      '<div style="' + rahmen + '">' + link(location.pathname + (OHNE_FARBE ? '?mono=1' : ''), 'random', 'random view', false) + '</div>' +
+      '<div style="' + rahmen + '">' + link('?mode=' + MODUS + (OHNE_FARBE ? '' : '&mono=1'), 'no color', OHNE_FARBE ? 'colour is off (click to get colour back)' : 'show this view without colour', OHNE_FARBE) + '</div>';
     document.body.append(box);
   }
 
